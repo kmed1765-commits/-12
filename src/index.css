@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans KR", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-primary: #1D4ED8;
+  --color-brand-primary-hover: #1E40AF;
+  --color-brand-ink: #18181B;
+  --color-brand-slate: #64748B;
+  --color-brand-surface: #F8F9FA;
+  --color-brand-border: #E5E7EB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #18181B;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes gpsPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.8s linear infinite;
+}
+
+.animate-gps-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gpsPulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 1.6s ease-in-out infinite;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #f1f5f9;
+  z-index: 1;
+}
+
+.chisik-map-pin {
+  background: transparent;
+  border: none;
+}
+
+.chisik-leaflet-tiles .leaflet-tile-pane {
+  filter: saturate(0.62) contrast(0.95) brightness(1.03);
+}

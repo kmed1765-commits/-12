@@ -1,0 +1,6 @@
+{
+  "name": "치식창고",
+  "description": "치과의사 면허인증 익명 커뮤니티, 개원파트너스, 상권·입지분석, 치과 기구 중고장터, 개원·급여·세무·노무 시뮬레이터 및 포인트샵",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
