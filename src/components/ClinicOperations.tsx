@@ -137,13 +137,13 @@ export const ClinicOperations: React.FC<ClinicOperationsProps> = ({
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold text-[#2563EB] mb-1">
             <Activity className="w-4 h-4" />
-            <span>개원 후 지속 성장 워크스페이스</span>
+            <span>개원 후 원내 운영 관리</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-[#0B0F17] tracking-tight">
-            병원운영 인텔리전스
+            치과 병원운영 관리
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1">
-            월간 손익·체어 효율 진단부터 매월 반복되는 세무·감염관리·구환 리콜 루틴까지 운영 중인 치과의 핵심 지표를 관리하세요.
+            월간 손익·체어 효율 진단부터 매월 반복되는 세무·감염관리·구환 리콜 일정까지 운영 중인 치과의 핵심 지표를 관리하세요.
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export const ClinicOperations: React.FC<ClinicOperationsProps> = ({
             onClick={() => onNavigateTab('billing')}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#2563EB] rounded-lg transition-all active:scale-[0.98] cursor-pointer"
           >
-            <span>보험·심사 어드바이저리</span>
+            <span>보험심사·청구 대행 보기</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -418,7 +418,7 @@ export const ClinicOperations: React.FC<ClinicOperationsProps> = ({
             <div className="p-4 border border-neutral-200 rounded-xl bg-white space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0B0F17]">
                 <TrendingUp className="w-4 h-4 text-[#2563EB]" />
-                <span>맞춤 경영 브리핑</span>
+                <span>손익·비율 진단 요약</span>
               </div>
               <ul className="space-y-1.5">
                 {health.findings.map((finding, idx) => (

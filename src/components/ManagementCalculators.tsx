@@ -331,7 +331,7 @@ export const ManagementCalculators: React.FC<ManagementCalculatorsProps> = ({
           className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#2563EB] bg-white hover:bg-[#EFF6FF] border border-[#2563EB]/25 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Compass className="w-3.5 h-3.5" />
-          <span>개원 마스터 로드맵 보기</span>
+          <span>개원 준비 로드맵 보기</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

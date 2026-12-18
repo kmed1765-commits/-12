@@ -33,11 +33,11 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 lg:gap-5">
-        {/* Zone 1: Luxury Minimal Gothic Wordmark (No Symbol) */}
+        {/* Zone 1: Heavy Tight Gothic Brand Wordmark (No Symbol) */}
         <button
           type="button"
           onClick={() => onSelectTab('community')}
-          className="brand-wordmark text-[17px] text-[#0B0F17] whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-70 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+          className="brand-wordmark text-[21px] text-[#0B0F17] whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-75 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
         >
           치식창고
         </button>

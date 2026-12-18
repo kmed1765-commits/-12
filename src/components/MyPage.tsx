@@ -210,7 +210,7 @@ export const MyPage: React.FC<MyPageProps> = ({
             subTab === 'requests' ? 'ring-2 ring-[#2563EB]' : 'hover:border-neutral-300'
           }`}
         >
-          <span className="text-xs text-[#64748B] block">지원 · 중개 · 어드바이저리</span>
+          <span className="text-xs text-[#64748B] block">지원 · 중개 · 청구대행</span>
           <span className="text-2xl font-extrabold text-[#0F172A] mt-1 block tabular-nums">
             {totalMediatedCount}건
           </span>
@@ -534,18 +534,18 @@ export const MyPage: React.FC<MyPageProps> = ({
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#2563EB]" />
-                보험·심사 어드바이저리 현황 ({billingOrders.length})
+                보험심사·청구 대행 신청 현황 ({billingOrders.length})
               </h3>
               <button
                 type="button"
                 onClick={() => onNavigateTab('billing')}
                 className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer"
               >
-                어드바이저리 보기 →
+                보험·심사 대행 보기 →
               </button>
             </div>
             {billingOrders.length === 0 ? (
-              <p className="text-xs text-[#94A3B8] py-2">신청한 보험·심사 어드바이저리 내역이 없습니다.</p>
+              <p className="text-xs text-[#94A3B8] py-2">신청한 보험심사·청구 대행 내역이 없습니다.</p>
             ) : (
               <div className="divide-y divide-neutral-100">
                 {billingOrders.map((ord) => (

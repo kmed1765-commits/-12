@@ -6,12 +6,12 @@
     <title>치식창고 — 치과의사 익명 커뮤니티 · 의사 초빙 · 개원·병원운영 플랫폼</title>
     <meta
       name="description"
-      content="전문의·일반치과의사 익명 커뮤니티, 치과의사 초빙 라운지, 개원준비 로드맵·상권 입지분석, 병원운영 진단, 요양급여 보험·심사 어드바이저리, 병원계산기"
+      content="전문의·일반치과의사 익명 커뮤니티, 의사 초빙 라운지, 개원준비 로드맵·상권 입지분석, 병원운영 관리, 치과 보험심사·청구 직접 대행, 병원계산기"
     />
     <meta property="og:title" content="치식창고 — 치과의사 커뮤니티 · 의사 초빙 · 개원·병원운영 플랫폼" />
     <meta
       property="og:description"
-      content="전문의·일반치과의사 라운지, 치과의사 초빙, 개원준비, 병원운영, 보험·심사 어드바이저리, 병원계산기"
+      content="전문의·일반치과의사 라운지, 의사 초빙, 개원준비, 병원운영, 치과 보험심사·청구 직접 대행, 병원계산기"
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -23,7 +23,7 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <script type="module">// \0rolldown/runtime.js
@@ -11561,6 +11561,19 @@ var Activity = createLucideIcon("activity", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowDown = createLucideIcon("arrow-down", [["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}], ["path", {
+	d: "m19 12-7 7-7-7",
+	key: "1idqje"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowLeftRight = createLucideIcon("arrow-left-right", [
 	["path", {
 		d: "M8 3 4 7l4 4",
@@ -11913,31 +11926,6 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 	d: "m9 12 2 2 4-4",
 	key: "dzmm74"
 }]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ClipboardCheck = createLucideIcon("clipboard-check", [
-	["rect", {
-		width: "8",
-		height: "4",
-		x: "8",
-		y: "2",
-		rx: "1",
-		ry: "1",
-		key: "tgr4d6"
-	}],
-	["path", {
-		d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2",
-		key: "116196"
-	}],
-	["path", {
-		d: "m9 14 2 2 4-4",
-		key: "df797q"
-	}]
-]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12402,32 +12390,6 @@ var SlidersHorizontal = createLucideIcon("sliders-horizontal", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Sparkles = createLucideIcon("sparkles", [
-	["path", {
-		d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
-		key: "1s2grr"
-	}],
-	["path", {
-		d: "M20 2v4",
-		key: "1rf3ol"
-	}],
-	["path", {
-		d: "M22 4h-4",
-		key: "gwowj6"
-	}],
-	["circle", {
-		cx: "4",
-		cy: "20",
-		r: "2",
-		key: "6kqj1y"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var SquareCheckBig = createLucideIcon("square-check-big", [["path", {
 	d: "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344",
 	key: "2acyp4"
@@ -12793,7 +12755,7 @@ var Header = ({ activeTab, onSelectTab, isVerified, points, onOpenWritePost, onO
 				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => onSelectTab("community"),
-					className: "brand-wordmark text-[17px] text-[#0B0F17] whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-70 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]",
+					className: "brand-wordmark text-[21px] text-[#0B0F17] whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-75 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]",
 					children: "치식창고"
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("nav", {
@@ -12975,7 +12937,7 @@ var PAGE_BANNERS = {
 	location: {
 		id: "ad-location",
 		sponsor: "닥터스팟 상권연구소",
-		headline: "송파·분당·동탄 신축 메디컬빌딩 45~70평 코너 독점 입점 매물 브리핑",
+		headline: "송파·분당·동탄 신축 메디컬빌딩 45~70평 코너 독점 입점 매물 안내",
 		subcopy: "전기 3상 승압 및 급배수 타공 완료 · 권리금 없는 신축 임대 매물 우선 배정",
 		ctaLabel: "매물 상담 연결",
 		targetTab: "partners",
@@ -12983,19 +12945,19 @@ var PAGE_BANNERS = {
 	},
 	operations: {
 		id: "ad-operations",
-		sponsor: "치식창고 병원운영 인텔리전스",
+		sponsor: "치식창고 병원운영 관리",
 		headline: "개원 후가 더 중요합니다 — 월간 손익·감염관리·요양급여 심사까지 한 곳에서",
-		subcopy: "매월 반복되는 세무·노무·구환 리콜 루틴을 체크하고 누락 보험 수가를 선제 보전하세요",
-		ctaLabel: "보험·심사 어드바이저리 보기",
+		subcopy: "매월 반복되는 세무·노무·구환 리콜 일정을 체크하고 누락 보험 수가를 놓치지 마세요",
+		ctaLabel: "보험심사·청구 대행 보기",
 		targetTab: "billing",
 		accentHex: "#1D4ED8"
 	},
 	billing: {
 		id: "ad-billing",
-		sponsor: "치식창고 요양급여 심사 어드바이저리",
-		headline: "체어 스태프가 놓치는 치주·근관·임플란트 수가, 치과 전문 심사역이 전담 관리합니다",
-		subcopy: "차트 누락 보전과 심평원 삭감·현지조사 리스크 방어를 동시에 설계하는 월간 어드바이저리",
-		ctaLabel: "병원운영 진단기 이동",
+		sponsor: "치식창고 보험심사·청구 전담팀",
+		headline: "문제 차트 적출부터 매월 요양급여 청구까지, 치식창고가 직접 대행합니다",
+		subcopy: "치과 전문 심사역이 원내 덴트웹·두번에 차트의 누락·삭감 항목을 먼저 찾아내고 실제 청구까지 대신 처리합니다",
+		ctaLabel: "병원운영 관리 이동",
 		targetTab: "operations",
 		accentHex: "#1D4ED8"
 	},
@@ -13287,7 +13249,7 @@ var OPENING_PARTNERS = [
 		name: "메디스페이스 랩",
 		category: "인테리어·설계",
 		tagline: "강남·분당 하이엔드 심미·교정 치과 전문 공간 브랜딩",
-		description: "환자 대기실 체류 경험과 1인 프라이빗 VIP 진료실 동선에 집중한 프리미엄 메디컬 디자인 스튜디오입니다. 브랜드 로고와 원내 사인물 통합 디렉팅 포함.",
+		description: "환자 대기실 체류 경험과 1인 프라이빗 VIP 진료실 동선에 집중한 메디컬 인테리어 스튜디오입니다. 원내 사인물과 로고 설계 포함.",
 		priceRange: "평당 310~410만원",
 		leadTime: "착공 후 45~52일",
 		warranty: "24개월 무상 A/S + 연 1회 정기점검",
@@ -13316,7 +13278,7 @@ var OPENING_PARTNERS = [
 		tagline: "치과 전용 메디컬 빌딩 및 신도시 코너 독점 입점 컨설팅",
 		description: "건보공단·심평원 치과 개폐업 데이터와 배후 세대·연령대 데이터를 교차 분석해 공실 위험 없는 치과 입지만 중개합니다. 임대차 특약 법률 검토 포함.",
 		priceRange: "법정 중개보수 (컨설팅 무료)",
-		leadTime: "맞춤 매물 브리핑 72시간 내",
+		leadTime: "상권별 매물 안내 72시간 내",
 		warranty: "특약 누락 손해배상 책임보증",
 		completedClinics: 240,
 		rating: 4.9,
@@ -13334,7 +13296,7 @@ var OPENING_PARTNERS = [
 	},
 	{
 		id: "partner-4",
-		name: "덴트기어 메디컬솔루션",
+		name: "덴트기어 의료장비",
 		category: "의료장비·CT",
 		tagline: "유니트체어·저선량 CBCT·구강스캐너 개원 통합 패키지 딜러",
 		description: "오스템·바텍·메디트·카보 등 주요 제조사 정품 장비 일괄 공급 및 개원 맞춤형 60개월 리스·할부 금융 매칭. 긴급 고장 시 4시간 내 엔지니어 출동.",
@@ -14554,7 +14516,7 @@ var AD_AGENCY_PACKAGES = [
 			"치과 전문 에디터·의학 검수 주 3회 브랜드 블로그 발행 (월 12건)",
 			"네이버 플레이스 대표 키워드·진료과목·예약 동선 SEO 세팅",
 			"의료법 사전심의 및 네이버 리뷰/영수증 리뷰 응대 가이드",
-			"월 1회 유입 키워드·전화/예약 전환 리포트 브리핑"
+			"월 1회 유입 키워드·전화/예약 전환 결과 보고서 전달"
 		],
 		targetAudience: "지역 거점 일반·보존·임플란트 치과",
 		expectedOutcome: "유입 클릭 및 네이버 예약 문의 평균 1.8~2.4배 개선"
@@ -14563,34 +14525,34 @@ var AD_AGENCY_PACKAGES = [
 		id: "adpkg-2",
 		category: "퍼포먼스·DB",
 		badge: "매출 집중형",
-		title: "임플란트 · 교정 고단가 타겟 퍼포먼스 & 리드 대행",
-		subtitle: "검색광고(SA) + 메타(인스타) 반경 5km 타겟팅으로 고관여 초진 DB 확보",
+		title: "임플란트 · 교정 고단가 타겟 검색광고 & 상담 DB 대행",
+		subtitle: "검색광고(SA) + 메타(인스타) 반경 5km 타겟팅으로 고관여 초진 문의 확보",
 		durationLabel: "월 대행료 (매체 실비 별도 조율)",
 		priceManwon: 450,
 		originalPriceManwon: 540,
 		maxPointDiscountManwon: 50,
 		deliverables: [
-			"네이버 파워링크·브랜드검색 상권 맞춤형 입찰 자동화 세팅",
+			"네이버 파워링크·브랜드검색 상권별 핵심 키워드 입찰 세팅",
 			"인스타그램·페이스북 반경 3~7km 임플란트/교정 타겟 소재 월 8종 제작",
-			"상담실장 전용 랜딩페이지 구축 및 실시간 유입 DB 대시보드 연동",
-			"주간 CPA(신환 획득 단가) 분석 및 저효율 키워드 실시간 차단"
+			"상담실장 전용 예약 페이지 구축 및 실시간 유입 문의 연동",
+			"주간 신환 획득 단가 분석 및 저효율 키워드 즉시 차단"
 		],
 		targetAudience: "임플란트·투명교정·라미네이트 매출 비중 확대 치과",
-		expectedOutcome: "상담실장 연계 유효 문의 월 60~110건 이상 파이프라인 구축"
+		expectedOutcome: "상담실장 연계 유효 문의 월 60~110건 이상 안정 확보"
 	},
 	{
 		id: "adpkg-3",
 		category: "신규개원 올인원",
-		badge: "개원 특화 BEST",
-		title: "신규 개원 D-30 ~ 오픈 초기 90일 그랜드오픈 풀부스터",
-		subtitle: "오픈 전 플레이스 선점부터 단지 엘리베이터·지역 검색·초진 유입 원스톱 대행",
+		badge: "개원 특화 추천",
+		title: "신규 개원 D-30 ~ 오픈 초기 90일 초기 안착 대행",
+		subtitle: "오픈 전 플레이스 선점부터 단지 엘리베이터·지역 검색·초진 유입 일괄 대행",
 		durationLabel: "90일 통합 패키지 (일시/분납)",
 		priceManwon: 680,
 		originalPriceManwon: 820,
 		maxPointDiscountManwon: 80,
 		deliverables: [
-			"개원 D-30 플레이스 신규 등록·지도 노출 및 브랜드 홈페이지 제작",
-			"배후 아파트 단지 엘리베이터 TV·버스 정류장 옥외 매체 부킹 대행",
+			"개원 D-30 플레이스 신규 등록·지도 노출 및 치과 홈페이지 제작",
+			"배후 아파트 단지 엘리베이터 TV·버스 정류장 옥외 매체 집행 대행",
 			"오픈 초기 3개월 블로그·파워링크·맘카페·당근 비즈 통합 집행",
 			"의료광고 심의필 번호 발급 전담 대행 및 초진 만족도 설문 세팅"
 		],
@@ -14600,20 +14562,20 @@ var AD_AGENCY_PACKAGES = [
 	{
 		id: "adpkg-4",
 		category: "브랜딩·영상",
-		badge: "프리미엄 브랜딩",
-		title: "원장님 유튜브 · 숏폼 브랜딩 & 지역 커뮤니티 풀매니징",
-		subtitle: "진료 철학을 담은 고화질 원내 촬영·편집부터 릴스/쇼츠 확산까지 전담 제작",
+		badge: "브랜드 촬영형",
+		title: "원장님 유튜브 · 숏폼 브랜딩 & 지역 홍보 전담 운영",
+		subtitle: "진료 철학을 담은 원내 촬영·편집부터 릴스/쇼츠 확산까지 전담 제작",
 		durationLabel: "월 단위 통합 제작·운영",
 		priceManwon: 790,
 		originalPriceManwon: 920,
 		maxPointDiscountManwon: 90,
 		deliverables: [
-			"메디컬 전담 PD/촬영팀 월 2회 원내 출장 촬영 (기획·스크립트 포함)",
-			"유튜브 롱폼 2편 + 인스타그램 릴스/유튜브 쇼츠 8편 모션 자막 편집",
+			"메디컬 전담 PD/촬영팀 월 2회 원내 출장 촬영 (기획·원고 포함)",
+			"유튜브 롱폼 2편 + 인스타그램 릴스/유튜브 쇼츠 8편 자막 편집",
 			"고난도 보철·임플란트·재신경치료 사례 카드뉴스 및 칼럼 연계",
-			"의료광고 심의 준수 문구 검수 및 채널 썸네일/브랜딩 일원화"
+			"의료광고 심의 준수 문구 검수 및 채널 썸네일 일원화"
 		],
-		targetAudience: "강남·분당·핵심 상권 프리미엄 비급여·심미·교정 치과",
+		targetAudience: "강남·분당·핵심 상권 심미·교정·보철 특화 치과",
 		expectedOutcome: "비대면 신뢰 형성으로 초진 상담 동의율 및 원거리 내원 증가"
 	},
 	{
@@ -14627,10 +14589,10 @@ var AD_AGENCY_PACKAGES = [
 		originalPriceManwon: 390,
 		maxPointDiscountManwon: 50,
 		deliverables: [
-			"커뮤니티 메인 히어로 캐러셀 + 주요 탭 하단 스폰서 배너 14일 노출",
-			"치식창고 주간 뉴스레터 상단 네이티브 스폰서 브리핑 2회 발송",
-			"소재 카피라이팅·배너 디자인 제작 및 클릭/관심 리드 리포트 제공",
-			"치과의사 초빙·병원 양도양수·심포지엄 등록 페이지 직결 지원"
+			"커뮤니티 메인 상단 배너 + 주요 탭 하단 스폰서 배너 14일 노출",
+			"치식창고 주간 뉴스레터 상단 네이티브 스폰서 공고 2회 발송",
+			"홍보 문구 작성·배너 디자인 제작 및 클릭 성과 리포트 제공",
+			"치과의사 초빙·병원 양도양수·학술 세미나 등록 페이지 직결 지원"
 		],
 		targetAudience: "치과의사 초빙 치과, 치과 양도양수, 학회·장비·세미나 주최",
 		expectedOutcome: "현직 치과의사 타겟 도달률 극대화 및 즉시 전환 유도"
@@ -15303,7 +15265,7 @@ var CLINIC_OPS_PLAYBOOKS = [
 			"진단 직후 3분 내 원장이 직접 CT/스캔 화면으로 핵심 병소 1~2가지만 설명",
 			"상담실장 인계 시 원장이 기록한 \"추천안 + 대안(보험/보존)\" 메모 카드 전달",
 			"임플란트·교정 분납 시 1차(식립일) 60% · 2차(인상일) 40% 수납 완료 원칙 적용",
-			"장기 미내원 미수금 대상 월 1회 정중 안내 문자 자동 발송 루틴 구축"
+			"장기 미내원 미수금 대상 월 1회 정중 안내 문자 발송 일정 관리"
 		],
 		actionTip: "보철물 세팅 당일 잔금 수납 완료가 원칙이며, 미납 시 다음 약속 전 데스크 팝업 알림을 덴트웹에 설정하세요."
 	},
@@ -15317,9 +15279,9 @@ var CLINIC_OPS_PLAYBOOKS = [
 			"연 1회 호봉 인상 외, 월 목표 매출 초과 시 전 직원 균등/기여도 상여 기준 명문화",
 			"임시치아·스캔·보험차팅 등 숙련 업무별 책임 수당으로 성장 동기 부여",
 			"연차 사용 촉진제 및 반차·2시간 단위 시차 연차 도입으로 체감 워라밸 개선",
-			"점심시간(13~14시) 전화 당번 완전 로테이션 또는 자동응답 전환으로 휴게 보장"
+			"점심시간(13~14시) 전화 당번 완전 로테이션 또는 안내 멘트 전환으로 휴게 보장"
 		],
-		actionTip: "신규 입사 첫 30일은 기존 선임 위생사에게 온보딩 멘토 수당(10~15만원)을 지급하면 적응 이탈이 절반으로 줄어듭니다."
+		actionTip: "신규 입사 첫 30일은 기존 선임 위생사에게 사수 수당(10~15만원)을 지급하면 초기 적응 이탈이 절반으로 줄어듭니다."
 	},
 	{
 		id: "pb-cost",
@@ -15386,60 +15348,60 @@ var BILLING_RED_FLAGS = [
 var BILLING_ADVISORY_PLANS = [
 	{
 		id: "adv-std",
-		tier: "스탠다드 심사 어드바이저리",
-		badge: "개원가 기본형",
+		tier: "월간 청구·사전검수 대행",
+		badge: "1~4체어 기본",
 		monthlyFeeManwon: 55,
-		targetScale: "1~4체어 단독 개원의 · 월 보험매출 2,500만 이하",
-		summary: "매월 요양급여 청구 마감 전 치과 전문 심사역이 차트 정합성·누락 가산·삭감 위험 코드를 사전 검수하고 보완 리포트를 제공합니다.",
+		targetScale: "1~4체어 단독 개원의 · 월 보험청구 2,500만 이하",
+		summary: "치식창고 전담 심사팀이 매월 원내 차트의 누락 가산과 삭감 위험 항목을 직접 찾아내고, 요양급여 청구(EDI)까지 대신 처리합니다.",
 		includedScopes: [
-			"월 1회 요양급여 청구 파일(EDI) 전수 사전 심사 및 누락 수가 발굴",
-			"덴트웹/두번에 치주·근관·외과 필수 차팅 매크로 템플릿 구축",
-			"심평원 이의신청·재심사조정청구 서류 대행 및 삭감 사유 분석",
-			"월간 보험 청구 KPI 리포트 (환자당 보험단가·가산 적정률 브리핑)"
+			"월 1회 전자차트 전수 검수 및 누락 수가·오청구 항목 적출 리포트",
+			"요양급여 청구 파일(EDI) 월별 실제 대행 청구 및 접수 확인",
+			"심평원 삭감 발생 시 이의신청·재심사조정청구 서류 직접 대행",
+			"덴트웹·두번에 원내 차팅 매크로 12종 초기 세팅 지원"
 		],
-		slaNote: "매월 말일 기준 48시간 이내 사전 검수 완료 · 전담 치과위생사 출신 심사역 배정"
+		slaNote: "매월 청구 마감 전 48시간 이내 전수 검수 완료 · 전담 치과 심사역 배정"
 	},
 	{
 		id: "adv-pro",
-		tier: "프리미엄 수익·심사 케어",
-		badge: "BEST · 가장 많이 선택",
+		tier: "전담 심사·청구 풀케어 대행",
+		badge: "가장 많이 선택",
 		monthlyFeeManwon: 95,
-		targetScale: "4~7체어 성장기 치과 · 페이닥터 협진 병원",
-		summary: "주간 단위 차팅 모니터링과 원내 스태프 코칭까지 결합해 누락 보험수가를 극대화하고 지표연동자율개선제·현지조사 리스크를 선제 차단합니다.",
+		targetScale: "4~7체어 성장기 치과 · 봉직의 협진 병원",
+		summary: "문제 차트 적출부터 주 2회 실시간 점검, 만 65세 임플란트·틀니 공단 등록, 월간 청구 대행까지 전 과정을 책임지고 대행합니다.",
 		includedScopes: [
-			"격주(월 2회) 전자차트 실시간 모니터링 & 누락 행위 즉시 알림",
-			"만 65세 이상 임플란트·틀니 공단 등록 및 단계별 정산 완벽 대행",
-			"지표연동자율개선제(방사선·마취·치주 등) 평균 지표 대비 모니터링",
-			"분기 1회 원내 스태프 1:1 온라인/방문 차팅·산정기준 리프레시 교육"
+			"격주(월 2회) 전자차트 문제 항목 적출 & 누락 수가 즉시 보완 요청",
+			"매월 요양급여·의료급여 청구 대행 및 환자별 보험단가 월간 결과표 제공",
+			"만 65세 이상 임플란트·틀니 공단 사전 등록 및 1~3단계 정산 대행",
+			"지표연동자율개선제(방사선·마취·치주 등) 지표 관리 및 스태프 실무 교육"
 		],
-		slaNote: "전담 선임 심사역 + 자문 치과의사 더블 체크 · 무제한 질의응답 핫라인"
+		slaNote: "전담 선임 심사역 배정 · 원내 위생사·코디네이터 상시 질의응답 창구 운영"
 	},
 	{
 		id: "adv-exec",
-		tier: "통합 빌링·수가 컨설팅",
-		badge: "다체어 · 네트워크",
+		tier: "다체어·협진 전담 청구센터",
+		badge: "8체어 이상·네트워크",
 		monthlyFeeManwon: 165,
-		targetScale: "8체어 이상 대형 치과 · 다지점·전문의 협진 클리닉",
-		summary: "대표원장과 복수 봉직의의 진료 패턴을 개인별로 분석해 표준 프로토콜을 정립하고, 공단·심평원 전 구간 심사 대응을 총괄합니다.",
+		targetScale: "8체어 이상 대형 치과 · 다수 봉직의·전문의 협진",
+		summary: "의료진별 차팅 편차와 삭감 위험을 주간 단위로 잡아내고, 청구 대행부터 현지조사·자료제출 소명까지 원내 보험팀 역할을 대신 수행합니다.",
 		includedScopes: [
-			"주간 차트 감사 + 의료진별 보험진료 단가·누락 패턴 맞춤 리포트",
-			"현지조사·자료제출 요구 시 소명서 및 증빙 차트 패키지 전담 대응",
-			"신규 입사 위생사·코디네이터 보험청구 온보딩 전담 커리큘럼 제공",
-			"비급여/급여 연계 진료 프로세스(치주+보철, 구강검진+보존) 동선 설계"
+			"주 1회 전 의료진 차트 정밀 감사 및 의사별 누락·삭감 항목 리포트",
+			"대표원장·봉직의 전체 요양급여 청구 대행 및 미수·보류건 끝까지 추적 정산",
+			"심평원 자료제출·자율점검·현지조사 통지 시 소명서·증빙 차트 전담 대응",
+			"신규 입사 위생사·실장 원내 보험청구 실무 교육 및 표준 프로토콜 정립"
 		],
-		slaNote: "수석 심사역 전담 배정 · 월 1회 대표원장 대면/화상 경영 브리핑 포함"
+		slaNote: "수석 심사역 전담팀 배정 · 월 1회 대표원장 대면/화상 정산 보고 포함"
 	}
 ];
 var INITIAL_BILLING_ORDERS = [{
 	id: "advord-1",
 	planId: "adv-pro",
-	planTier: "프리미엄 수익·심사 케어",
+	planTier: "전담 심사·청구 풀케어 대행",
 	clinicName: "송파 바른플란트치과의원",
 	chairCount: 5,
 	emrSoftware: "덴트웹 (DentWeb)",
 	preferredStartMonth: "2027-01",
 	monthlyFeeManwon: 95,
-	focusNote: "치주·근관 가산 누락 점검 및 65세 임플란트 단계별 등록 검수 희망",
+	focusNote: "치주·근관 가산 누락 항목 파악 및 65세 임플란트 단계 등록·월별 청구 대행 요청",
 	createdAt: "2026-12-14",
 	status: "초기 차트 진단중"
 }];
@@ -17316,20 +17278,20 @@ var OpeningRoadmap = ({ completedTaskIds, onToggleTask, onNavigateTab }) => {
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2 text-xs font-semibold text-[#2563EB] mb-1",
 						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "D-180 → D-Day 치과 개원 실행 워크벤치" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "D-180 → D-Day 치과 개원 준비 공정" }),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								"aria-hidden": "true",
 								children: "·"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "text-[#475569]",
-								children: "8단계 공정 · 5대 트랙 병렬 관리"
+								children: "8단계 공정 · 5개 분야별 관리"
 							})
 						]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
 						className: "text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight",
-						children: "치과 개원 마스터 로드맵"
+						children: "치과 개원 단계별 로드맵"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-xs sm:text-sm text-[#64748B] mt-1",
@@ -18851,7 +18813,7 @@ var OpeningPartners = ({ partners, inquiries, profile, onSubmitInquiry, onRequir
 			targetRegion: targetRegion.trim(),
 			targetPyeong,
 			budgetRange,
-			note: note.trim() || "상세 도면 및 견적 브리핑 요청드립니다."
+			note: note.trim() || "상세 도면 및 견적서 검토 요청드립니다."
 		});
 		setNote("");
 		setSelectedPartner(null);
@@ -19645,35 +19607,6 @@ function calculateClinicOperationsHealth(input) {
 		operatingMarginPct,
 		healthStatus,
 		findings
-	};
-}
-function calculateInsuranceAdvisoryDiagnostic(input) {
-	const insuredRev = Math.max(0, input.monthlyInsuredRevenueManwon);
-	const implants = Math.max(0, input.monthlyImplantCount);
-	const endo = Math.max(0, input.monthlyEndoCases);
-	let baseRecoveryRate = input.hasDedicatedBillingStaff ? .032 : .068;
-	if (!input.checksPeriodontalCharting) baseRecoveryRate += .015;
-	if (!input.checksRadiographReadings) baseRecoveryRate += .012;
-	const endoAdditive = Math.round(endo * 1.15);
-	const estimatedRecoverableMonthlyManwon = Math.round(insuredRev * baseRecoveryRate + endoAdditive);
-	const auditDefenseSavingsMonthlyManwon = Math.round(insuredRev * (input.hasDedicatedBillingStaff ? .018 : .038)) + Math.round(implants * (input.checksRadiographReadings ? 1.8 : 4.2));
-	const annualNetBenefitManwon = (estimatedRecoverableMonthlyManwon + auditDefenseSavingsMonthlyManwon) * 12;
-	let missingFlags = 0;
-	if (!input.hasDedicatedBillingStaff) missingFlags += 1;
-	if (!input.checksPeriodontalCharting) missingFlags += 1;
-	if (!input.checksRadiographReadings) missingFlags += 1;
-	const riskLevel = missingFlags >= 2 ? "집중관리" : missingFlags === 1 ? "주의" : "안정";
-	const actionNotes = [];
-	if (!input.checksPeriodontalCharting) actionNotes.push("치주낭 깊이(PD)·출혈·동요도 기록 보완 시 치근활택술/치주소파술 삭감 및 재내원 누락이 크게 줄어듭니다.");
-	if (!input.checksRadiographReadings) actionNotes.push("파노라마·치근단·CBCT 판독소견서 자동 템플릿 적용으로 다빈도 영상료 환수를 선제 차단할 수 있습니다.");
-	if (!input.hasDedicatedBillingStaff) actionNotes.push("전담 심사인력 없이 체어 스태프가 겸직하는 구조에서는 근관 확대·충전, 마취 가산, 급여 임플란트 단계별 누락이 빈번합니다.");
-	if (actionNotes.length === 0) actionNotes.push("기본 차팅 관리가 양호합니다. 월 1회 이상 산정특례·동시시행 가산(80%/50%)과 지표연동자율개선제 추이 점검이 효과적입니다.");
-	return {
-		estimatedRecoverableMonthlyManwon,
-		auditDefenseSavingsMonthlyManwon,
-		annualNetBenefitManwon,
-		riskLevel,
-		actionNotes
 	};
 }
 /* @preserve
@@ -29094,7 +29027,7 @@ var ManagementCalculators = ({ onNavigateTab }) => {
 					className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#2563EB] bg-white hover:bg-[#EFF6FF] border border-[#2563EB]/25 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx(Compass, { className: "w-3.5 h-3.5" }),
-						/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "개원 마스터 로드맵 보기" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "개원 준비 로드맵 보기" }),
 						/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" })
 					]
 				})]
@@ -30911,7 +30844,7 @@ var PointShop = ({ profile, history, campaignOrders, onSubmitAdOrder, onClaimDai
 						className: "flex items-center justify-between",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-4 h-4 text-[#2563EB]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Megaphone, { className: "w-4 h-4 text-[#2563EB]" }), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 								className: "text-sm font-bold text-[#0F172A]",
 								children: [
 									"내 광고 대행 신청 현황 (",
@@ -31190,7 +31123,7 @@ var PointShop = ({ profile, history, campaignOrders, onSubmitAdOrder, onClaimDai
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-2 text-[11px] text-[#64748B]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#2563EB] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "접수 즉시 전담 치과 마케터가 상권 분석 브리핑 및 의료법 심의 체크리스트를 전달합니다." })]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#2563EB] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "접수 즉시 전담 치과 마케터가 상권 분석 안내 및 의료법 심의 체크리스트를 전달합니다." })]
 							}),
 							formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-[#DC2626]",
@@ -31808,7 +31741,7 @@ var MyPage = ({ profile, posts, jobs, marketItems, applications, escrowRequests,
 								className: "text-sm font-bold text-[#0F172A] flex items-center gap-2",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "w-4 h-4 text-[#2563EB]" }),
-									"보험·심사 어드바이저리 현황 (",
+									"보험심사·청구 대행 신청 현황 (",
 									billingOrders.length,
 									")"
 								]
@@ -31816,11 +31749,11 @@ var MyPage = ({ profile, posts, jobs, marketItems, applications, escrowRequests,
 								type: "button",
 								onClick: () => onNavigateTab("billing"),
 								className: "text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer",
-								children: "어드바이저리 보기 →"
+								children: "보험·심사 대행 보기 →"
 							})]
 						}), billingOrders.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 							className: "text-xs text-[#94A3B8] py-2",
-							children: "신청한 보험·심사 어드바이저리 내역이 없습니다."
+							children: "신청한 보험심사·청구 대행 내역이 없습니다."
 						}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "divide-y divide-neutral-100",
 							children: billingOrders.map((ord) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -32093,15 +32026,15 @@ var ClinicOperations = ({ completedOpsTaskIds, onToggleOpsTask, onNavigateTab })
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2 text-xs font-semibold text-[#2563EB] mb-1",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Activity, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "개원 후 지속 성장 워크스페이스" })]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Activity, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "개원 후 원내 운영 관리" })]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
 						className: "text-xl sm:text-2xl font-bold text-[#0B0F17] tracking-tight",
-						children: "병원운영 인텔리전스"
+						children: "치과 병원운영 관리"
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "text-xs sm:text-sm text-[#64748B] mt-1",
-						children: "월간 손익·체어 효율 진단부터 매월 반복되는 세무·감염관리·구환 리콜 루틴까지 운영 중인 치과의 핵심 지표를 관리하세요."
+						children: "월간 손익·체어 효율 진단부터 매월 반복되는 세무·감염관리·구환 리콜 일정까지 운영 중인 치과의 핵심 지표를 관리하세요."
 					})
 				] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center gap-2",
@@ -32114,7 +32047,7 @@ var ClinicOperations = ({ completedOpsTaskIds, onToggleOpsTask, onNavigateTab })
 						type: "button",
 						onClick: () => onNavigateTab("billing"),
 						className: "inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#2563EB] rounded-lg transition-all active:scale-[0.98] cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "보험·심사 어드바이저리" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "보험심사·청구 대행 보기" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
 					})]
 				})]
 			}),
@@ -32442,7 +32375,7 @@ var ClinicOperations = ({ completedOpsTaskIds, onToggleOpsTask, onNavigateTab })
 								className: "p-4 border border-neutral-200 rounded-xl bg-white space-y-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-1.5 text-xs font-bold text-[#0B0F17]",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(TrendingUp, { className: "w-4 h-4 text-[#2563EB]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "맞춤 경영 브리핑" })]
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(TrendingUp, { className: "w-4 h-4 text-[#2563EB]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "손익·비율 진단 요약" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 									className: "space-y-1.5",
 									children: health.findings.map((finding, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
@@ -32655,14 +32588,6 @@ var ClinicOperations = ({ completedOpsTaskIds, onToggleOpsTask, onNavigateTab })
 	});
 };
 // src/components/InsuranceAdvisory.tsx
-var ARCHIVE_CATS = [
-	"전체",
-	"치주·잇몸",
-	"근관·보존",
-	"발치·외과",
-	"임플란트·틀니",
-	"영상·방사선"
-];
 var EMR_OPTIONS = [
 	"덴트웹 (DentWeb)",
 	"두번에 (오스템)",
@@ -32670,54 +32595,97 @@ var EMR_OPTIONS = [
 	"아이프로 (i-Pro)",
 	"기타 전자차트"
 ];
+var AUDIT_ISSUES_CHECKLIST = [
+	"치주치료·치근활택술 단계 누락",
+	"근관확대·마취·러버댐 가산 누락",
+	"만 65세 임플란트·틀니 공단 등록",
+	"난발치·CBCT 판독소견 삭감 방어",
+	"매월 요양급여 청구(EDI) 직접 대행",
+	"원내 위생사·코디 차팅 교육"
+];
+var AUDIT_DETAILS = {
+	"rf-1": {
+		tabLabel: "치주·잇몸",
+		beforeState: "전악 스케일링 후 후속 치근활택술·치주소파술 내원 예약이 연결되지 않거나, 치주낭 깊이(PD)·출혈 기록 누락으로 심사 조정 빈발",
+		afterAction: "치주 6부위 차팅 매크로를 전자차트에 직접 적용하고, 1주 간격 재내원 환자의 활택·소파술 청구 누락을 월 마감 전 전수 보완 청구",
+		monthlyImpact: "월 +35~55만원 수가 보전"
+	},
+	"rf-2": {
+		tabLabel: "근관·신경치료",
+		beforeState: "근관확대 횟수, 근관장 측정(WL), 당일발수근충 가산 및 러버댐·전달마취 가산이 체어 스태프 바쁜 일정 중 수시로 누락됨",
+		afterAction: "근관 수(1~4근관)별 전자차트 세트 처방을 정비하고, 청구 파일(EDI) 생성 전 누락 가산 항목을 당사 심사역이 직접 추가 검수·청구",
+		monthlyImpact: "월 +25~40만원 가산 보전"
+	},
+	"rf-3": {
+		tabLabel: "발치·매복치",
+		beforeState: "치조골 삭제·치관분할 술식이나 하치조신경 근접 판독 근거가 간략 기재되어 심평원에서 단순발치로 하향 삭감됨",
+		afterAction: "난발치·완전매복치 산정 요건에 맞춰 술식 기록과 CT 판독 연동 체크를 진행하고, 기삭감 건은 재심사조정청구까지 직접 대행",
+		monthlyImpact: "건당 4~9만원 삭감 방어"
+	},
+	"rf-4": {
+		tabLabel: "만65세 임플란트",
+		beforeState: "공단 요양기관정보마당 사전 등록 번호 연동 착오 또는 1·2·3단계 종결일 불일치로 고액 지급 불능이 사후 발생",
+		afterAction: "환자별 평생 2치 잔여 횟수 사전 확인부터 1·2·3단계 공단 등록·단계 정산·보철 완료 청구까지 전담 심사역이 책임 대행",
+		monthlyImpact: "건당 수백만원 지급불능 예방"
+	},
+	"rf-5": {
+		tabLabel: "파노라마·CBCT",
+		beforeState: "파노라마·치근단·CBCT 촬영 후 판독소견란이 공란으로 남아 지표연동자율개선제·자율점검 시 일괄 환수 위험 노출",
+		afterAction: "촬영 목적별 2~3줄 표준 판독소견 입력 체계를 원내에 세팅하고, 매월 청구 전 영상 촬영 건 대비 소견서 누락 여부를 100% 대조 검증",
+		monthlyImpact: "자율점검·환수 위험 차단"
+	}
+};
+var PROCESS_STEPS = [
+	{
+		step: "01",
+		title: "최근 3개월 차트 문제 항목 진단",
+		desc: "사용 중인 덴트웹·두번에 청구 내역에서 빠진 수가 항목과 심평원 삭감 위험 코드를 전수 적출합니다."
+	},
+	{
+		step: "02",
+		title: "원내 차팅 기준·매크로 적용",
+		desc: "적출된 문제 원인을 원장님께 보고하고, 진료실과 데스크가 바로 쓸 수 있는 전자차트 매크로를 세팅합니다."
+	},
+	{
+		step: "03",
+		title: "매월 요양급여 청구 직접 대행",
+		desc: "매월 청구 마감 전 사전 검수를 완료한 뒤, 치식창고 전담 심사팀이 요양급여·의료급여 청구(EDI)를 대신 접수합니다."
+	},
+	{
+		step: "04",
+		title: "삭감 이의신청·공단 정산 책임 대응",
+		desc: "조정·보류 내역이 발생하면 사유 분석과 재심사조정청구 서류 제출까지 원내 스태프 부담 없이 끝까지 처리합니다."
+	}
+];
 var InsuranceAdvisory = ({ profile, orders, onSubmitOrder, onRequireVerify, onNavigateTab }) => {
-	const [monthlyInsuredRev, setMonthlyInsuredRev] = import_react.useState(2800);
-	const [monthlyImplants, setMonthlyImplants] = import_react.useState(18);
-	const [monthlyEndo, setMonthlyEndo] = import_react.useState(35);
-	const [hasDedicatedStaff, setHasDedicatedStaff] = import_react.useState(false);
-	const [checksPerio, setChecksPerio] = import_react.useState(false);
-	const [checksRadiograph, setChecksRadiograph] = import_react.useState(true);
-	const [selectedCat, setSelectedCat] = import_react.useState("전체");
-	const [riskFilter, setRiskFilter] = import_react.useState("전체");
-	const [expandedFlagId, setExpandedFlagId] = import_react.useState("rf-1");
+	const [activeFlagId, setActiveFlagId] = import_react.useState(BILLING_RED_FLAGS[0].id);
 	const [copiedId, setCopiedId] = import_react.useState(null);
-	const [selectedPlan, setSelectedPlan] = import_react.useState(null);
+	const [selectedPlanId, setSelectedPlanId] = import_react.useState(BILLING_ADVISORY_PLANS[1].id);
 	const [clinicName, setClinicName] = import_react.useState("");
 	const [chairCount, setChairCount] = import_react.useState(5);
 	const [emrSoftware, setEmrSoftware] = import_react.useState(EMR_OPTIONS[0]);
 	const [preferredStartMonth, setPreferredStartMonth] = import_react.useState("2027-01");
+	const [selectedIssues, setSelectedIssues] = import_react.useState([AUDIT_ISSUES_CHECKLIST[0], AUDIT_ISSUES_CHECKLIST[4]]);
 	const [focusNote, setFocusNote] = import_react.useState("");
 	const [formError, setFormError] = import_react.useState("");
-	import_react.useEffect(() => {
-		if (!selectedPlan) return;
-		const onKeyDown = (e) => {
-			if (e.key === "Escape") setSelectedPlan(null);
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
-	}, [selectedPlan]);
-	const diagnostic = import_react.useMemo(() => calculateInsuranceAdvisoryDiagnostic({
-		monthlyInsuredRevenueManwon: monthlyInsuredRev,
-		monthlyImplantCount: monthlyImplants,
-		monthlyEndoCases: monthlyEndo,
-		hasDedicatedBillingStaff: hasDedicatedStaff,
-		checksPeriodontalCharting: checksPerio,
-		checksRadiographReadings: checksRadiograph
-	}), [
-		monthlyInsuredRev,
-		monthlyImplants,
-		monthlyEndo,
-		hasDedicatedStaff,
-		checksPerio,
-		checksRadiograph
-	]);
-	const visibleFlags = import_react.useMemo(() => {
-		return BILLING_RED_FLAGS.filter((item) => {
-			if (selectedCat !== "전체" && item.category !== selectedCat) return false;
-			if (riskFilter !== "전체" && item.riskType !== riskFilter) return false;
-			return true;
+	const applySectionRef = import_react.useRef(null);
+	const clinicInputRef = import_react.useRef(null);
+	const activeFlag = import_react.useMemo(() => BILLING_RED_FLAGS.find((f) => f.id === activeFlagId) ?? BILLING_RED_FLAGS[0], [activeFlagId]);
+	const activeDetail = AUDIT_DETAILS[activeFlag.id];
+	const selectedPlan = import_react.useMemo(() => BILLING_ADVISORY_PLANS.find((p) => p.id === selectedPlanId) ?? BILLING_ADVISORY_PLANS[1], [selectedPlanId]);
+	const scrollToApplyForm = (planId) => {
+		if (planId) setSelectedPlanId(planId);
+		applySectionRef.current?.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
 		});
-	}, [selectedCat, riskFilter]);
+		window.setTimeout(() => {
+			clinicInputRef.current?.focus();
+		}, 350);
+	};
+	const toggleIssue = (issue) => {
+		setSelectedIssues((prev) => prev.includes(issue) ? prev.filter((item) => item !== issue) : [...prev, issue]);
+	};
 	const handleCopyGuideline = async (id, text) => {
 		try {
 			await navigator.clipboard.writeText(text);
@@ -32725,21 +32693,19 @@ var InsuranceAdvisory = ({ profile, orders, onSubmitOrder, onRequireVerify, onNa
 		setCopiedId(id);
 		window.setTimeout(() => setCopiedId((prev) => prev === id ? null : prev), 1800);
 	};
-	const handleOpenPlanModal = (plan) => {
+	const handleOrderSubmit = (e) => {
+		e.preventDefault();
 		if (!profile.isVerified) {
 			onRequireVerify();
 			return;
 		}
-		setFormError("");
-		setSelectedPlan(plan);
-	};
-	const handleOrderSubmit = (e) => {
-		e.preventDefault();
-		if (!selectedPlan) return;
 		if (!clinicName.trim()) {
 			setFormError("치과명(또는 개원 예정 지역·별칭)을 입력해 주세요.");
+			clinicInputRef.current?.focus();
 			return;
 		}
+		setFormError("");
+		const combinedNote = [selectedIssues.length > 0 ? `[희망 점검] ${selectedIssues.join(", ")}` : "", focusNote.trim()].filter(Boolean).join(" / ");
 		onSubmitOrder({
 			planId: selectedPlan.id,
 			planTier: selectedPlan.tier,
@@ -32748,443 +32714,559 @@ var InsuranceAdvisory = ({ profile, orders, onSubmitOrder, onRequireVerify, onNa
 			emrSoftware,
 			preferredStartMonth,
 			monthlyFeeManwon: selectedPlan.monthlyFeeManwon,
-			focusNote: focusNote.trim() || "월간 요양급여 차트 사전 검수 및 누락 수가 진단 요청"
+			focusNote: combinedNote || "원내 전자차트 문제 항목 정밀 진단 및 월별 요양급여 청구 대행 신청"
 		});
 		setClinicName("");
 		setFocusNote("");
-		setSelectedPlan(null);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		className: "max-w-[1200px] mx-auto px-4 sm:px-6 py-6 space-y-6 animate-view-enter",
+		className: "max-w-[1200px] mx-auto px-4 sm:px-6 py-6 space-y-10 animate-view-enter",
 		children: [
-			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "pb-4 border-b border-neutral-200 flex flex-col md:flex-row md:items-end justify-between gap-4",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center gap-2 text-xs font-semibold text-[#2563EB] mb-1",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileCheck2, { className: "w-4 h-4" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "요양급여 심사·수가 컨설팅" })]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-						className: "text-xl sm:text-2xl font-bold text-[#0B0F17] tracking-tight",
-						children: "보험·심사 어드바이저리"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs sm:text-sm text-[#64748B] mt-1",
-						children: "단순 입력을 넘어 치주·근관·외과 차팅 정합성을 사전 검수하고, 누락 보험수가 보전과 심평원 삭감 방어를 동시에 설계합니다."
-					})
-				] }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "flex items-center gap-2",
-					children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => onNavigateTab("operations"),
-						className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#334155] bg-white border border-neutral-200 hover:bg-neutral-50 rounded-lg transition-all active:scale-[0.98] cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "병원운영 진단기" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
-					})
-				})]
-			}),
-			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "surface-card p-5 sm:p-6 space-y-5",
-				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-neutral-100",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-						className: "text-base sm:text-lg font-bold text-[#0B0F17]",
-						children: "누락 수가 · 심사 리스크 자가 진단기"
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-[#64748B] mt-0.5",
-						children: "우리 치과의 월 보험매출과 차팅 관리 수준을 입력하면 매월 보전 가능한 예상 수가와 삭감 방어 규모를 산출합니다."
-					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: `text-xs font-bold px-3 py-1 rounded-lg self-start sm:self-auto ${diagnostic.riskLevel === "집중관리" ? "bg-[#FEF2F2] text-[#DC2626]" : diagnostic.riskLevel === "주의" ? "bg-[#FEF3C7] text-[#B45309]" : "bg-[#ECFDF5] text-[#15803D]"}`,
-						children: ["현재 심사 리스크: ", diagnostic.riskLevel]
-					})]
-				}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+			/* @__PURE__ */ import_jsx_runtime.jsx("section", {
+				className: "rounded-2xl bg-[#0B0F17] text-white p-6 sm:p-10 lg:p-12 border border-neutral-800 overflow-hidden",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-6 space-y-4",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-4 bg-[#F8FAFC] border border-neutral-200/80 rounded-xl space-y-3.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-1.5",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-center justify-between text-xs",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-										htmlFor: "adv-rev",
-										className: "font-semibold text-[#0B0F17]",
-										children: "월 요양급여(보험) 총매출"
-									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-extrabold text-[#2563EB] tabular-nums",
-										children: [monthlyInsuredRev.toLocaleString(), "만원"]
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "adv-rev",
-									type: "range",
-									min: 800,
-									max: 8e3,
-									step: 100,
-									value: monthlyInsuredRev,
-									onChange: (e) => setMonthlyInsuredRev(Number(e.target.value)),
-									className: "w-full"
-								})]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "space-y-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between text-xs",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-											htmlFor: "adv-imp",
-											className: "font-semibold text-[#0B0F17]",
-											children: "월 급여 임플란트(만65세+)"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "font-bold text-[#0B0F17] tabular-nums",
-											children: [monthlyImplants, "건"]
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "adv-imp",
-										type: "range",
-										min: 0,
-										max: 60,
-										step: 1,
-										value: monthlyImplants,
-										onChange: (e) => setMonthlyImplants(Number(e.target.value)),
-										className: "w-full"
-									})]
-								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "space-y-1.5",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between text-xs",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-											htmlFor: "adv-endo",
-											className: "font-semibold text-[#0B0F17]",
-											children: "월 근관치료(신경치료)"
-										}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "font-bold text-[#0B0F17] tabular-nums",
-											children: [monthlyEndo, "건"]
-										})]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-										id: "adv-endo",
-										type: "range",
-										min: 0,
-										max: 120,
-										step: 5,
-										value: monthlyEndo,
-										onChange: (e) => setMonthlyEndo(Number(e.target.value)),
-										className: "w-full"
-									})]
-								})]
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "space-y-2",
-							children: [
-								{
-									label: "전담 보험청구 인력(3년차+ 심사 전담) 상주 여부",
-									value: hasDedicatedStaff,
-									setter: setHasDedicatedStaff
-								},
-								{
-									label: "치주치료 전 치주낭 깊이(PD)·출혈 6부위 차팅 준수",
-									value: checksPerio,
-									setter: setChecksPerio
-								},
-								{
-									label: "파노라마·치근단·CBCT 판독소견서 당일 100% 기록",
-									value: checksRadiograph,
-									setter: setChecksRadiograph
-								}
-							].map((sw) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "px-4 py-3 border border-neutral-200 rounded-xl bg-white flex items-center justify-between gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-xs font-semibold text-[#0B0F17]",
-									children: sw.label
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+						className: "lg:col-span-7 space-y-5",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-[#93C5FD]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "치식창고 보험심사·청구 전담팀" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										"aria-hidden": "true",
+										className: "text-neutral-600",
+										children: "·"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-neutral-300",
+										children: "치과 전문 심사역 직접 대행"
+									})
+								]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+								className: "text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-white leading-[1.24] tracking-tight break-keep",
+								children: "차트 문제 항목 파악부터 매월 요양급여 청구까지, 치식창고가 직접 대행합니다"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-2xl break-keep",
+								children: "바쁜 진료 일정 때문에 위생사가 놓치는 치주·근관·가산 수가와 심평원 삭감 위험 항목을 전담 심사팀이 먼저 적출하고, 매월 실제 청구(EDI)와 이의신청까지 대신 처리해 드립니다."
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "pt-2 flex flex-wrap items-center gap-3",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
-									role: "switch",
-									"aria-checked": sw.value,
-									onClick: () => sw.setter(!sw.value),
-									className: `relative w-11 h-6 rounded-full transition-colors cursor-pointer shrink-0 ${sw.value ? "bg-[#2563EB]" : "bg-neutral-300"}`,
-									children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: `block w-4.5 h-4.5 bg-white rounded-full shadow-xs transition-transform duration-200 ${sw.value ? "translate-x-5.5" : "translate-x-1"}` })
+									onClick: () => scrollToApplyForm(),
+									className: "inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl transition-all active:scale-[0.98] cursor-pointer",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "보험심사·청구 대행 신청하기" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowDown, { className: "w-4 h-4" })]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
+									href: "#audit-showcase",
+									className: "inline-flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-semibold text-neutral-200 border border-white/15 hover:bg-white/5 rounded-xl transition-colors",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "적출 사례 직접 확인" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-4 h-4" })]
 								})]
-							}, sw.label))
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "lg:col-span-6 space-y-4",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+							})
+						]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "lg:col-span-5",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-xl bg-white/[0.04] border border-white/10 p-5 sm:p-6 space-y-5",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-4 rounded-xl bg-[#0F172A] text-white space-y-1",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-neutral-300 block",
-											children: "월 누락 수가 보전 추정"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-xl font-extrabold tabular-nums",
-											children: [
-												"+",
-												diagnostic.estimatedRecoverableMonthlyManwon.toLocaleString(),
-												"만원"
-											]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-[#93C5FD] block",
-											children: "근관·치주·가산 합산"
-										})
-									]
+									className: "flex items-center justify-between pb-3 border-b border-white/10",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-bold text-neutral-200",
+										children: "치식창고 직접 대행 기준"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-[11px] text-[#93C5FD] font-semibold",
+										children: "4~6체어 치과 평균"
+									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-4 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-1",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-[#1E3A8A] block",
-											children: "월 삭감·환수 방어액"
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-xl font-extrabold text-[#1D4ED8] tabular-nums",
-											children: [diagnostic.auditDefenseSavingsMonthlyManwon.toLocaleString(), "만원"]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-[#2563EB] block",
-											children: "심사 조정 예방 기준"
-										})
-									]
+									className: "grid grid-cols-2 gap-4",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "space-y-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11px] text-neutral-400 block",
+											children: "월 누락 수가 보전"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-2xl font-extrabold text-white tabular-nums",
+											children: "+284만원"
+										})]
+									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "space-y-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-[11px] text-neutral-400 block",
+											children: "청구 전 사전 검수"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-2xl font-extrabold text-[#60A5FA] tabular-nums",
+											children: "100%"
+										})]
+									})]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "p-4 rounded-xl bg-[#F8FAFC] border border-neutral-200 space-y-1",
+									className: "space-y-2.5 pt-3 border-t border-white/10 text-xs text-neutral-300",
 									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-[#64748B] block",
-											children: "연간 순개선 기대효과"
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#60A5FA] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "덴트웹 · 두번에 · 하나로 전자차트 전수 점검 지원" })]
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-xl font-extrabold text-[#0B0F17] tabular-nums",
-											children: [diagnostic.annualNetBenefitManwon.toLocaleString(), "만원"]
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#60A5FA] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "문제 항목만 알려주는 상담이 아닌 매월 실제 청구 대행" })]
 										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[11px] text-[#15803D] font-semibold block",
-											children: "12개월 누적 환산"
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center gap-2",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-4 h-4 text-[#60A5FA] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "만 65세 임플란트·틀니 등록 및 삭감 이의신청 포함" })]
 										})
 									]
 								})
 							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "p-4 border border-neutral-200 rounded-xl bg-white space-y-2.5",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-1.5 text-xs font-bold text-[#0B0F17]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "w-4 h-4 text-[#2563EB]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "차트·청구 우선 보완 권고" })]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-								className: "space-y-1.5",
-								children: diagnostic.actionNotes.map((note, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-									className: "text-xs text-[#334155] leading-relaxed flex items-start gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "text-[#2563EB] font-bold mt-0.5",
-										children: "•"
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: note })]
-								}, idx))
-							})]
-						})]
+						})
 					})]
-				})]
+				})
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "surface-card p-5 sm:p-6 space-y-4",
+				id: "audit-showcase",
+				className: "surface-card p-6 sm:p-8 space-y-6",
 				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-							className: "text-base sm:text-lg font-bold text-[#0B0F17] flex items-center gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ClipboardCheck, { className: "w-4.5 h-4.5 text-[#2563EB]" }), "다빈도 삭감·누락 방어 아카이브"]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-[#64748B] mt-0.5",
-							children: "항목을 펼쳐 전자차트 필수 기록 가이드와 매크로 문구를 바로 복사해 원내 차팅에 적용하세요."
-						})] }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "flex flex-wrap items-center gap-1.5",
-							children: [
-								"전체",
-								"누락 다빈도",
-								"삭감 주의"
-							].map((rt) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-neutral-100",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+							/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs font-semibold text-[#2563EB] block mb-1",
+								children: "문제 항목 적출 · 보완 사례"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "text-lg sm:text-xl font-bold text-[#0B0F17] tracking-tight",
+								children: "원내에서 어떤 항목이 새고 있는지 직접 확인하세요"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "text-xs sm:text-sm text-[#64748B] mt-1",
+								children: "치과별 다빈도 누락·삭감 항목을 선택하면 치식창고 심사팀의 실제 적출 기준과 대행 처리 내역을 확인할 수 있습니다."
+							})
+						] })
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex items-center gap-2 overflow-x-auto pb-1",
+						role: "tablist",
+						"aria-label": "보험심사 주요 적출 항목",
+						children: BILLING_RED_FLAGS.map((flag) => {
+							const detail = AUDIT_DETAILS[flag.id];
+							const isSelected = flag.id === activeFlag.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
-								onClick: () => setRiskFilter(rt),
-								className: `px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${riskFilter === rt ? "bg-[#2563EB] text-white border-[#2563EB]" : "bg-white text-[#64748B] border-neutral-200 hover:text-[#0B0F17]"}`,
-								children: rt
-							}, rt))
-						})]
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "flex items-center gap-1.5 overflow-x-auto pb-1",
-						children: ARCHIVE_CATS.map((cat) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: () => setSelectedCat(cat),
-							className: `px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${selectedCat === cat ? "bg-[#0F172A] text-white border-[#0F172A]" : "bg-[#F8FAFC] text-[#475569] border-neutral-200 hover:border-neutral-300"}`,
-							children: cat
-						}, cat))
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "divide-y divide-neutral-200 border border-neutral-200 rounded-xl overflow-hidden bg-white",
-						children: visibleFlags.map((flag) => {
-							const isOpen = expandedFlagId === flag.id;
-							const isCopied = copiedId === flag.id;
-							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "transition-colors hover:bg-[#FAFBFC]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-									type: "button",
-									onClick: () => setExpandedFlagId(isOpen ? null : flag.id),
-									"aria-expanded": isOpen,
-									className: "w-full p-4 flex items-start justify-between gap-3 text-left cursor-pointer",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "space-y-1",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold",
-												children: [
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[#2563EB]",
-														children: flag.category
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[#94A3B8]",
-														children: "·"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[#64748B] tabular-nums",
-														children: flag.codeHint
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[#94A3B8]",
-														children: "·"
-													}),
-													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: flag.riskType === "삭감 주의" ? "text-[#DC2626]" : "text-[#15803D]",
-														children: flag.riskType
-													})
-												]
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-sm font-bold text-[#0B0F17]",
-												children: flag.title
-											}),
-											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-xs text-[#64748B]",
-												children: flag.lossOrRiskExample
-											})
-										]
-									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "p-1 text-[#64748B] shrink-0 mt-1",
-										children: isOpen ? /* @__PURE__ */ import_jsx_runtime.jsx(ChevronUp, { className: "w-4 h-4" }) : /* @__PURE__ */ import_jsx_runtime.jsx(ChevronDown, { className: "w-4 h-4" })
-									})]
-								}), isOpen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									className: "px-4 pb-4 space-y-3 animate-view-enter",
-									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "p-3.5 rounded-xl bg-[#F8FAFC] border border-neutral-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "text-xs text-[#0B0F17] leading-relaxed",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-												className: "text-[#2563EB] block mb-0.5",
-												children: "필수 차팅 프로토콜"
-											}), flag.chartingGuideline]
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-											type: "button",
-											onClick: () => handleCopyGuideline(flag.id, flag.chartingGuideline),
-											className: `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border shrink-0 transition-all cursor-pointer ${isCopied ? "bg-[#ECFDF5] text-[#15803D] border-[#BBF7D0]" : "bg-white text-[#0B0F17] border-neutral-200 hover:bg-neutral-50"}`,
-											children: isCopied ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "복사됨" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "가이드 복사" })] })
-										})]
-									})
-								})]
+								role: "tab",
+								"aria-selected": isSelected,
+								onClick: () => setActiveFlagId(flag.id),
+								className: `px-4 py-2 text-xs font-semibold rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${isSelected ? "bg-[#0B0F17] text-white border-[#0B0F17]" : "bg-[#F8FAFC] text-[#475569] border-neutral-200 hover:border-neutral-300 hover:text-[#0B0F17]"}`,
+								children: detail.tabLabel
 							}, flag.id);
 						})
-					})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "space-y-4 animate-view-enter",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-100",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "space-y-0.5",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-2 text-xs text-[#64748B] tabular-nums",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-bold text-[#2563EB]",
+											children: activeFlag.category
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											children: "·"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["주요 코드 ", activeFlag.codeHint] }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											"aria-hidden": "true",
+											children: "·"
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: activeFlag.riskType === "삭감 주의" ? "text-[#DC2626] font-semibold" : "text-[#15803D] font-semibold",
+											children: activeFlag.riskType
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "text-base sm:text-lg font-bold text-[#0B0F17]",
+									children: activeFlag.title
+								})]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "text-xs sm:text-sm font-extrabold text-[#2563EB] tabular-nums shrink-0",
+								children: activeDetail.monthlyImpact
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 lg:grid-cols-2 gap-4",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "p-5 rounded-xl bg-[#F8FAFC] border border-neutral-200 space-y-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 text-xs font-bold text-[#DC2626]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "대행 전 · 기존 원내 청구에서 발생하는 문제" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs sm:text-[13px] text-[#334155] leading-relaxed",
+										children: activeDetail.beforeState
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+										className: "text-xs font-semibold text-[#64748B] pt-1",
+										children: ["영향 규모: ", activeFlag.lossOrRiskExample]
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "p-5 rounded-xl bg-[#F0F7FF] border border-[#BFDBFE] space-y-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex items-center gap-2 text-xs font-bold text-[#1D4ED8]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileCheck2, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "대행 후 · 치식창고 전담 심사팀 직접 처리" })]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs sm:text-[13px] text-[#0F172A] leading-relaxed font-medium",
+										children: activeDetail.afterAction
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-[#BFDBFE]/70",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+											className: "text-[11.5px] text-[#1E3A8A] leading-snug",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "필수 차팅 기준:" }),
+												" ",
+												activeFlag.chartingGuideline
+											]
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "button",
+											onClick: () => handleCopyGuideline(activeFlag.id, activeFlag.chartingGuideline),
+											className: `inline-flex items-center gap-1 px-3 py-1.5 text-[11.5px] font-semibold rounded-lg border shrink-0 transition-colors cursor-pointer ${copiedId === activeFlag.id ? "bg-[#ECFDF5] text-[#15803D] border-[#BBF7D0]" : "bg-white text-[#0B0F17] border-[#BFDBFE] hover:bg-neutral-50"}`,
+											children: copiedId === activeFlag.id ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "복사됨" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "차팅 기준 복사" })] })
+										})]
+									})
+								]
+							})]
+						})]
+					}, activeFlag.id)
 				]
 			}),
 			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 				className: "space-y-4",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-col sm:flex-row sm:items-end justify-between gap-2",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
-						className: "text-base sm:text-lg font-bold text-[#0B0F17] flex items-center gap-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "w-4.5 h-4.5 text-[#2563EB]" }), "전담 심사·수가 파트너십 플랜"]
-					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-xs text-[#64748B] mt-0.5",
-						children: "병원 규모와 전자차트 환경에 맞춰 전담 치과 전문 심사역이 원내 청구·심사를 체계적으로 매니징합니다."
-					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-						className: "text-xs text-[#64748B] inline-flex items-center gap-1",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#2563EB]" }), "회원 간 직접 연락 없이 치식창고 공식 심사 매니저가 배정됩니다"]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+						className: "text-xs font-semibold text-[#2563EB] block mb-1",
+						children: "직접 대행 진행 절차"
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+						className: "text-lg sm:text-xl font-bold text-[#0B0F17] tracking-tight",
+						children: "원장님은 진료만 하세요. 진단부터 청구까지 4단계로 대행합니다"
+					})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: () => onNavigateTab("operations"),
+						className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] hover:text-[#0B0F17] cursor-pointer self-start sm:self-auto",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "병원운영 손익 진단기 함께 보기" }), /* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "w-3.5 h-3.5" })]
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "grid grid-cols-1 lg:grid-cols-3 gap-5",
-					children: BILLING_ADVISORY_PLANS.map((plan) => {
-						const isBest = plan.id === "adv-pro";
-						return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
-							className: `surface-card surface-card-interactive p-5 flex flex-col justify-between space-y-5 ${isBest ? "ring-2 ring-[#2563EB]/25 border-[#2563EB]/50" : ""}`,
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-4",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-center justify-between gap-2 text-xs",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-bold text-[#2563EB]",
-											children: plan.badge
-										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "text-[#64748B]",
-											children: plan.targetScale.split("·")[0]
-										})]
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
-										/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-											className: "text-base font-bold text-[#0B0F17]",
-											children: plan.tier
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "mt-2 flex items-baseline gap-1 tabular-nums",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "text-2xl font-extrabold text-[#0B0F17]",
-												children: [
-													"월 ",
-													plan.monthlyFeeManwon.toLocaleString(),
-													"만원"
-												]
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "text-xs text-[#64748B]",
-												children: "(VAT 별도)"
-											})]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs text-[#475569] mt-2 leading-relaxed",
-											children: plan.summary
-										})
-									] }),
-									/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
-										className: "space-y-2 pt-3 border-t border-neutral-100",
-										children: plan.includedScopes.map((sc) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
-											className: "text-xs text-[#334155] flex items-start gap-2 leading-relaxed",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: sc })]
-										}, sc))
-									})
-								]
-							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "space-y-2.5 pt-2 border-t border-neutral-100",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "text-[11px] text-[#64748B]",
-									children: plan.slaNote
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => handleOpenPlanModal(plan),
-									className: `w-full py-2.5 text-xs font-semibold rounded-xl transition-all active:scale-[0.98] cursor-pointer ${isBest ? "bg-[#2563EB] hover:bg-[#1D4ED8] text-white" : "bg-[#0F172A] hover:bg-[#1E293B] text-white"}`,
-									children: "어드바이저리 파트너십 신청"
-								})]
-							})]
-						}, plan.id);
-					})
+					className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4",
+					children: PROCESS_STEPS.map((item) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "surface-card p-5 flex flex-col justify-between space-y-3",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "space-y-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+									className: "text-xs font-black text-[#2563EB] tabular-nums",
+									children: [item.step, "."]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									className: "text-sm font-bold text-[#0B0F17] leading-snug",
+									children: item.title
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									className: "text-xs text-[#64748B] leading-relaxed",
+									children: item.desc
+								})
+							]
+						})
+					}, item.step))
 				})]
 			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+				ref: applySectionRef,
+				id: "billing-apply-section",
+				className: "space-y-6 pt-2",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex flex-col sm:flex-row sm:items-end justify-between gap-2",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "text-xs font-semibold text-[#2563EB] block mb-1",
+							children: "요금제 및 신청"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							className: "text-lg sm:text-xl font-bold text-[#0B0F17] tracking-tight",
+							children: "치과 규모에 맞는 보험심사·청구 대행 플랜을 선택하고 바로 신청하세요"
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+							className: "text-xs text-[#64748B] inline-flex items-center gap-1.5",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, { className: "w-3.5 h-3.5 text-[#2563EB]" }), "회원 간 개인 연락 없이 치식창고 공식 전담 심사팀이 직접 배정됩니다"]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "grid grid-cols-1 lg:grid-cols-3 gap-5",
+						children: BILLING_ADVISORY_PLANS.map((plan) => {
+							const isSelected = selectedPlanId === plan.id;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
+								className: `surface-card p-6 flex flex-col justify-between space-y-5 transition-all ${isSelected ? "ring-2 ring-[#2563EB] border-[#2563EB]" : "hover:border-neutral-300"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-4",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between gap-2 text-xs",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-bold text-[#2563EB]",
+												children: plan.badge
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[#64748B]",
+												children: plan.targetScale.split("·")[0]
+											})]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+											/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+												className: "text-base font-bold text-[#0B0F17]",
+												children: plan.tier
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+												className: "mt-2 flex items-baseline gap-1 tabular-nums",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+													className: "text-2xl font-extrabold text-[#0B0F17]",
+													children: [
+														"월 ",
+														plan.monthlyFeeManwon.toLocaleString(),
+														"만원"
+													]
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "text-xs text-[#64748B]",
+													children: "(VAT 별도)"
+												})]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-xs text-[#475569] mt-2 leading-relaxed",
+												children: plan.summary
+											})
+										] }),
+										/* @__PURE__ */ import_jsx_runtime.jsx("ul", {
+											className: "space-y-2 pt-3 border-t border-neutral-100",
+											children: plan.includedScopes.map((sc) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
+												className: "text-xs text-[#334155] flex items-start gap-2 leading-relaxed",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: sc })]
+											}, sc))
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "space-y-2.5 pt-3 border-t border-neutral-100",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-[11px] text-[#64748B]",
+										children: plan.slaNote
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+										type: "button",
+										onClick: () => scrollToApplyForm(plan.id),
+										className: `w-full py-2.5 text-xs font-bold rounded-xl transition-all active:scale-[0.98] cursor-pointer ${isSelected ? "bg-[#2563EB] text-white" : "bg-[#0B0F17] hover:bg-[#2563EB] text-white"}`,
+										children: isSelected ? "선택된 플랜 (아래에서 신청 작성)" : "이 플랜으로 신청하기"
+									})]
+								})]
+							}, plan.id);
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "surface-card p-6 sm:p-8",
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "grid grid-cols-1 lg:grid-cols-12 gap-8",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "lg:col-span-4 space-y-3",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-bold text-[#2563EB] block",
+										children: "직접 대행 신청서"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
+										className: "text-lg font-bold text-[#0B0F17] leading-snug",
+										children: [selectedPlan.tier, " 신청"]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs text-[#64748B] leading-relaxed",
+										children: "신청서 접수 후 전담 심사역이 배정되어 최근 3개월 청구·차트에서 어떤 항목이 문제인지 먼저 진단해 드리고, 매월 청구 대행 일정을 안내합니다."
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "p-4 rounded-xl bg-[#F8FAFC] border border-neutral-200 space-y-1.5 text-xs tabular-nums",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[#64748B]",
+												children: "선택 서비스"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "font-bold text-[#0B0F17]",
+												children: selectedPlan.tier
+											})]
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "flex items-center justify-between",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+												className: "text-[#64748B]",
+												children: "월 대행 수수료"
+											}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+												className: "font-extrabold text-[#2563EB]",
+												children: [
+													"월 ",
+													selectedPlan.monthlyFeeManwon.toLocaleString(),
+													"만원 (VAT 별도)"
+												]
+											})]
+										})]
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
+								onSubmit: handleOrderSubmit,
+								className: "lg:col-span-8 space-y-5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+												htmlFor: "billing-clinic",
+												className: "block text-xs font-semibold text-[#0B0F17] mb-1.5",
+												children: "치과명 (또는 개원 예정 별칭)"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												ref: clinicInputRef,
+												id: "billing-clinic",
+												type: "text",
+												value: clinicName,
+												onChange: (e) => setClinicName(e.target.value),
+												placeholder: "예: 송파 바른플란트치과의원",
+												className: "w-full px-3.5 py-2.5 text-xs border border-neutral-200 rounded-lg bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#2563EB]"
+											})] }),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+												htmlFor: "billing-plan",
+												className: "block text-xs font-semibold text-[#0B0F17] mb-1.5",
+												children: "신청 대행 플랜"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+												id: "billing-plan",
+												value: selectedPlanId,
+												onChange: (e) => setSelectedPlanId(e.target.value),
+												className: "w-full px-3.5 py-2.5 text-xs border border-neutral-200 rounded-lg bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#2563EB] cursor-pointer",
+												children: BILLING_ADVISORY_PLANS.map((plan) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
+													value: plan.id,
+													children: [
+														plan.tier,
+														" (월 ",
+														plan.monthlyFeeManwon,
+														"만원)"
+													]
+												}, plan.id))
+											})] }),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+												htmlFor: "billing-chairs",
+												className: "block text-xs font-semibold text-[#0B0F17] mb-1.5",
+												children: "가동 체어 수"
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+												id: "billing-chairs",
+												type: "number",
+												min: 1,
+												max: 30,
+												value: chairCount,
+												onChange: (e) => setChairCount(Number(e.target.value)),
+												className: "w-full px-3.5 py-2.5 text-xs border border-neutral-200 rounded-lg bg-[#F8FAFC] focus:bg-white tabular-nums"
+											})] }),
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "grid grid-cols-2 gap-3",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+													htmlFor: "billing-emr",
+													className: "block text-xs font-semibold text-[#0B0F17] mb-1.5",
+													children: "사용 전자차트"
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
+													id: "billing-emr",
+													value: emrSoftware,
+													onChange: (e) => setEmrSoftware(e.target.value),
+													className: "w-full px-2.5 py-2.5 text-xs border border-neutral-200 rounded-lg bg-[#F8FAFC] focus:bg-white cursor-pointer",
+													children: EMR_OPTIONS.map((emr) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
+														value: emr,
+														children: emr
+													}, emr))
+												})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+													htmlFor: "billing-month",
+													className: "block text-xs font-semibold text-[#0B0F17] mb-1.5",
+													children: "대행 시작 희망월"
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
+													id: "billing-month",
+													type: "month",
+													value: preferredStartMonth,
+													onChange: (e) => setPreferredStartMonth(e.target.value),
+													className: "w-full px-2.5 py-2.5 text-xs border border-neutral-200 rounded-lg bg-[#F8FAFC] focus:bg-white tabular-nums"
+												})] })]
+											})
+										]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "block text-xs font-semibold text-[#0B0F17]",
+											children: "우선 점검·대행이 필요한 항목 (중복 선택 가능)"
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+											className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2",
+											children: AUDIT_ISSUES_CHECKLIST.map((issue) => {
+												const checked = selectedIssues.includes(issue);
+												return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+													type: "button",
+													"aria-pressed": checked,
+													onClick: () => toggleIssue(issue),
+													className: `px-3 py-2 text-left text-xs rounded-lg border flex items-center gap-2 transition-colors cursor-pointer ${checked ? "bg-[#EFF6FF] border-[#2563EB] text-[#1D4ED8] font-semibold" : "bg-white border-neutral-200 text-[#475569] hover:border-neutral-300"}`,
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: `w-4 h-4 rounded flex items-center justify-center shrink-0 ${checked ? "bg-[#2563EB] text-white" : "border border-neutral-300 bg-white"}`,
+														children: checked && /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "w-3 h-3" })
+													}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+														className: "truncate",
+														children: issue
+													})]
+												}, issue);
+											})
+										})]
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
+										htmlFor: "billing-note",
+										className: "block text-xs font-semibold text-[#0B0F17] mb-1.5",
+										children: "현재 원내 보험청구 고민 및 요청사항 (선택)"
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
+										id: "billing-note",
+										rows: 2,
+										value: focusNote,
+										onChange: (e) => setFocusNote(e.target.value),
+										placeholder: "예: 위생사 이직 후 치주·신경치료 가산 누락이 걱정됩니다. 최근 3개월 내역부터 점검 후 월별 청구 위탁 희망합니다.",
+										className: "w-full px-3.5 py-2 text-xs border border-neutral-200 rounded-lg bg-[#F8FAFC] focus:bg-white focus:outline-none focus:border-[#2563EB]"
+									})] }),
+									formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+										className: "text-xs font-semibold text-[#DC2626]",
+										children: formError
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-[11px] text-[#64748B]",
+											children: "접수 시 마이페이지 ‘보험심사·청구 대행 신청 현황’에서 진행 상태를 바로 확인할 수 있습니다."
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+											type: "submit",
+											className: "px-6 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-xl transition-colors active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer",
+											children: "보험심사·청구 대행 접수하기"
+										})]
+									})
+								]
+							})]
+						})
+					})
+				]
+			}),
 			orders.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-				className: "surface-card p-5 space-y-3",
+				className: "surface-card p-5 sm:p-6 space-y-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center justify-between",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 						className: "text-sm font-bold text-[#0B0F17] flex items-center gap-2",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(FileCheck2, { className: "w-4 h-4 text-[#2563EB]" }),
-							"내 보험·심사 어드바이저리 진행 현황 (",
+							"내 보험심사·청구 대행 신청 현황 (",
 							orders.length,
 							")"
 						]
@@ -33242,126 +33324,6 @@ var InsuranceAdvisory = ({ profile, orders, onSubmitOrder, onRequireVerify, onNa
 			/* @__PURE__ */ import_jsx_runtime.jsx(BannerAd, {
 				banner: PAGE_BANNERS.billing,
 				onNavigateTab
-			}),
-			selectedPlan && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				onClick: () => setSelectedPlan(null),
-				className: "fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 animate-backdrop-fade",
-				role: "dialog",
-				"aria-modal": "true",
-				"aria-labelledby": "advisory-modal-title",
-				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					onClick: (e) => e.stopPropagation(),
-					className: "w-full max-w-lg bg-white border border-neutral-200 rounded-2xl overflow-hidden shadow-xl animate-modal-pop",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-between px-6 py-4 border-b border-neutral-200",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
-							id: "advisory-modal-title",
-							className: "text-base font-bold text-[#0B0F17]",
-							children: [selectedPlan.tier, " 신청"]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-xs text-[#64748B] mt-0.5 tabular-nums",
-							children: [
-								"월 ",
-								selectedPlan.monthlyFeeManwon,
-								"만원 · 치식창고 전담 심사 매니저 배정"
-							]
-						})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							type: "button",
-							onClick: () => setSelectedPlan(null),
-							"aria-label": "닫기",
-							className: "p-1.5 text-neutral-400 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer",
-							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "w-5 h-5" })
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
-						onSubmit: handleOrderSubmit,
-						className: "p-6 space-y-4",
-						children: [
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-									htmlFor: "adv-clinic",
-									className: "block text-xs font-semibold text-[#0B0F17] mb-1",
-									children: "치과명 (또는 개원 예정 별칭)"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "adv-clinic",
-									type: "text",
-									value: clinicName,
-									onChange: (e) => setClinicName(e.target.value),
-									placeholder: "예: 송파 바른플란트치과",
-									className: "w-full px-3 py-2 text-xs border border-neutral-200 rounded-lg focus:outline-none focus:border-[#2563EB]"
-								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-									htmlFor: "adv-chairs",
-									className: "block text-xs font-semibold text-[#0B0F17] mb-1",
-									children: "운영 체어 수"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "adv-chairs",
-									type: "number",
-									min: 1,
-									max: 30,
-									value: chairCount,
-									onChange: (e) => setChairCount(Number(e.target.value)),
-									className: "w-full px-3 py-2 text-xs border border-neutral-200 rounded-lg tabular-nums"
-								})] })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-									htmlFor: "adv-emr",
-									className: "block text-xs font-semibold text-[#0B0F17] mb-1",
-									children: "사용 중인 전자차트"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("select", {
-									id: "adv-emr",
-									value: emrSoftware,
-									onChange: (e) => setEmrSoftware(e.target.value),
-									className: "w-full px-3 py-2 text-xs border border-neutral-200 rounded-lg bg-white",
-									children: EMR_OPTIONS.map((emr) => /* @__PURE__ */ import_jsx_runtime.jsx("option", {
-										value: emr,
-										children: emr
-									}, emr))
-								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-									htmlFor: "adv-month",
-									className: "block text-xs font-semibold text-[#0B0F17] mb-1",
-									children: "파트너십 희망 시작월"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
-									id: "adv-month",
-									type: "month",
-									value: preferredStartMonth,
-									onChange: (e) => setPreferredStartMonth(e.target.value),
-									className: "w-full px-3 py-2 text-xs border border-neutral-200 rounded-lg tabular-nums"
-								})] })]
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
-								htmlFor: "adv-note",
-								className: "block text-xs font-semibold text-[#0B0F17] mb-1",
-								children: "중점 심사·컨설팅 희망 영역"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
-								id: "adv-note",
-								rows: 3,
-								value: focusNote,
-								onChange: (e) => setFocusNote(e.target.value),
-								placeholder: "예: 치주·근관 가산 누락 점검, 65세 임플란트 단계 등록 검수, 신규 위생사 차팅 교육",
-								className: "w-full px-3 py-2 text-xs border border-neutral-200 rounded-lg focus:outline-none focus:border-[#2563EB]"
-							})] }),
-							formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-xs text-[#DC2626]",
-								children: formError
-							}),
-							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex justify-end gap-2 pt-2",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "button",
-									onClick: () => setSelectedPlan(null),
-									className: "px-4 py-2 text-xs font-semibold text-[#475569] border border-neutral-200 rounded-lg cursor-pointer",
-									children: "취소"
-								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-									type: "submit",
-									className: "px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors cursor-pointer",
-									children: "어드바이저리 접수하기"
-								})]
-							})
-						]
-					})]
-				})
 			})
 		]
 	});
@@ -33700,7 +33662,7 @@ function App() {
 			status: "전담 심사역 배정"
 		};
 		setBillingOrders((prev) => [created, ...prev]);
-		showToast(`${order.clinicName} 보험·심사 어드바이저리 접수가 완료되었습니다.`);
+		showToast(`${order.clinicName} 보험심사·청구 대행 신청이 접수되었습니다.`);
 	};
 	const handleSubmitAdOrder = (order) => {
 		if (order.usedPoints > 0 && profile.points >= order.usedPoints) addPoints(-order.usedPoints, `광고센터 대행료 차감 (${order.packageTitle.slice(0, 16)}...)`);
@@ -33866,14 +33828,14 @@ function App() {
 					className: "max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#64748B]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "brand-wordmark text-[13px] text-[#0B0F17]",
+							className: "brand-wordmark text-[15px] text-[#0B0F17]",
 							children: "치식창고"
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "mx-2",
 							children: "·"
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "전문의·일반치과의사 커뮤니티 & 개원·병원운영·보험·심사 어드바이저리" })
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "전문의·일반치과의사 커뮤니티 & 개원·병원운영·보험청구 대행" })
 					] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap items-center gap-4",
 						children: [
@@ -34724,6 +34686,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --color-neutral-300: oklch(87% 0 none);
     --color-neutral-400: oklch(70.8% 0 none);
     --color-neutral-500: oklch(55.6% 0 none);
+    --color-neutral-600: oklch(43.9% 0 none);
+    --color-neutral-800: oklch(26.9% 0 none);
     --color-neutral-900: oklch(20.5% 0 none);
     --color-black: #000;
     --color-white: #fff;
@@ -34751,6 +34715,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
+    --font-weight-black: 900;
     --tracking-tight: -.025em;
     --leading-snug: 1.375;
     --leading-relaxed: 1.625;
@@ -35833,6 +35798,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     gap: calc(var(--spacing) * 8);
   }
 
+  :where(.space-y-0\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   :where(.space-y-1 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
@@ -35891,6 +35862,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  :where(.space-y-10 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 10) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 10) * calc(1 - var(--tw-space-y-reverse)));
   }
 
   .gap-x-2 {
@@ -36041,6 +36018,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-style: dashed;
   }
 
+  .border-\[\#0B0F17\] {
+    border-color: #0b0f17;
+  }
+
   .border-\[\#0F172A\] {
     border-color: #0f172a;
   }
@@ -36075,6 +36056,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .border-\[\#BFDBFE\] {
     border-color: #bfdbfe;
+  }
+
+  .border-\[\#BFDBFE\]\/70 {
+    border-color: oklab(88.2343% -.0156043 -.0548818 / .7);
   }
 
   .border-\[\#FDE68A\] {
@@ -36127,12 +36112,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-color: var(--color-neutral-300);
   }
 
+  .border-neutral-800 {
+    border-color: var(--color-neutral-800);
+  }
+
   .border-transparent {
     border-color: #0000;
   }
 
   .border-white {
     border-color: var(--color-white);
+  }
+
+  .border-white\/10 {
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/10 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .border-white\/15 {
+    border-color: #ffffff26;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/15 {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
   }
 
   .border-white\/20 {
@@ -36143,6 +36152,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .border-white\/20 {
       border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
     }
+  }
+
+  .bg-\[\#0B0F17\] {
+    background-color: #0b0f17;
   }
 
   .bg-\[\#0F172A\] {
@@ -36219,6 +36232,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .bg-\[\#EFF6FF\]\/60 {
     background-color: oklab(97.048% -.00376537 -.0136734 / .6);
+  }
+
+  .bg-\[\#F0F7FF\] {
+    background-color: #f0f7ff;
   }
 
   .bg-\[\#F1F5F9\] {
@@ -36356,6 +36373,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @supports (color: color-mix(in lab, red, red)) {
     .bg-white\/95 {
       background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+
+  .bg-white\/\[0\.04\] {
+    background-color: #ffffff0a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/\[0\.04\] {
+      background-color: color-mix(in oklab, var(--color-white) 4%, transparent);
     }
   }
 
@@ -36774,9 +36801,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     font-size: 18px;
   }
 
+  .text-\[21px\] {
+    font-size: 21px;
+  }
+
   .leading-\[1\.7\] {
     --tw-leading: 1.7;
     line-height: 1.7;
+  }
+
+  .leading-\[1\.24\] {
+    --tw-leading: 1.24;
+    line-height: 1.24;
   }
 
   .leading-\[1\.65\] {
@@ -36792,6 +36828,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .leading-snug {
     --tw-leading: var(--leading-snug);
     line-height: var(--leading-snug);
+  }
+
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
   }
 
   .font-bold {
@@ -36954,6 +36995,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .text-neutral-500 {
     color: var(--color-neutral-500);
+  }
+
+  .text-neutral-600 {
+    color: var(--color-neutral-600);
   }
 
   .text-white {
@@ -37353,6 +37398,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
       background-color: var(--color-white);
     }
 
+    .hover\:bg-white\/5:hover {
+      background-color: #ffffff0d;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/5:hover {
+        background-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+      }
+    }
+
     .hover\:bg-white\/65:hover {
       background-color: #ffffffa6;
     }
@@ -37397,6 +37452,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     .hover\:opacity-70:hover {
       opacity: .7;
+    }
+
+    .hover\:opacity-75:hover {
+      opacity: .75;
     }
 
     .hover\:opacity-90:hover {
@@ -37510,10 +37569,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
       height: 520px;
     }
 
-    .sm\:w-48 {
-      width: calc(var(--spacing) * 48);
-    }
-
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -37591,6 +37646,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
       padding: calc(var(--spacing) * 7);
     }
 
+    .sm\:p-8 {
+      padding: calc(var(--spacing) * 8);
+    }
+
+    .sm\:p-10 {
+      padding: calc(var(--spacing) * 10);
+    }
+
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
     }
@@ -37614,6 +37677,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .sm\:text-2xl {
       font-size: var(--text-2xl);
       line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+
+    .sm\:text-3xl {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
     }
 
     .sm\:text-lg {
@@ -37748,6 +37816,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       gap: calc(var(--spacing) * 5);
     }
 
+    .lg\:gap-10 {
+      gap: calc(var(--spacing) * 10);
+    }
+
     :where(.lg\:divide-y-0 > :not(:last-child)) {
       --tw-divide-y-reverse: 0;
       border-bottom-style: var(--tw-border-style);
@@ -37760,8 +37832,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
       padding: calc(var(--spacing) * 7);
     }
 
+    .lg\:p-12 {
+      padding: calc(var(--spacing) * 12);
+    }
+
     .lg\:text-\[26px\] {
       font-size: 26px;
+    }
+
+    .lg\:text-\[36px\] {
+      font-size: 36px;
     }
   }
 
@@ -37777,10 +37857,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 
 .brand-wordmark {
-  letter-spacing: .22em;
-  text-indent: .22em;
+  font-variation-settings: "wght" 900;
+  letter-spacing: -.045em;
   font-family: Pretendard Variable, Pretendard, Inter, sans-serif;
-  font-weight: 700;
+  font-weight: 900;
+  line-height: 1;
 }
 
 input[type="range"] {

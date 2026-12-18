@@ -1,6 +1,6 @@
 {
   "name": "치식창고",
-  "description": "전문의·일반치과의사 익명 커뮤니티, 의사 초빙 라운지, 개원준비(로드맵·입지분석·파트너), 병원운영 진단, 보험·심사 어드바이저리, 중고장터, 병원계산기 및 광고센터",
+  "description": "전문의·일반치과의사 익명 커뮤니티, 의사 초빙 라운지, 개원준비(로드맵·입지분석·파트너), 병원운영 관리, 보험심사·청구 대행, 중고장터, 병원계산기 및 광고센터",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

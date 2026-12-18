@@ -131,12 +131,12 @@ export const OpeningRoadmap: React.FC<OpeningRoadmapProps> = ({
       <div className="pb-5 border-b border-neutral-200 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold text-[#2563EB] mb-1">
-            <span>D-180 → D-Day 치과 개원 실행 워크벤치</span>
+            <span>D-180 → D-Day 치과 개원 준비 공정</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#475569]">8단계 공정 · 5대 트랙 병렬 관리</span>
+            <span className="text-[#475569]">8단계 공정 · 5개 분야별 관리</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
-            치과 개원 마스터 로드맵
+            치과 개원 단계별 로드맵
           </h1>
           <p className="text-xs sm:text-sm text-[#64748B] mt-1">
             자금·입지부터 인허가·장비·인력 채용까지 목표 개원일 역산 일정에 맞춰 실무 과업을 점검하세요.

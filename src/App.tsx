@@ -444,7 +444,7 @@ export default function App() {
       status: '전담 심사역 배정',
     };
     setBillingOrders((prev) => [created, ...prev]);
-    showToast(`${order.clinicName} 보험·심사 어드바이저리 접수가 완료되었습니다.`);
+    showToast(`${order.clinicName} 보험심사·청구 대행 신청이 접수되었습니다.`);
   };
 
   const handleSubmitAdOrder = (
@@ -644,9 +644,9 @@ export default function App() {
       <footer className="border-t border-neutral-200 bg-white py-8 mt-12">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#64748B]">
           <div>
-            <span className="brand-wordmark text-[13px] text-[#0B0F17]">치식창고</span>
+            <span className="brand-wordmark text-[15px] text-[#0B0F17]">치식창고</span>
             <span className="mx-2">·</span>
-            <span>전문의·일반치과의사 커뮤니티 & 개원·병원운영·보험·심사 어드바이저리</span>
+            <span>전문의·일반치과의사 커뮤니티 & 개원·병원운영·보험청구 대행</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <button type="button" onClick={() => setActiveTab('community')} className="hover:text-[#0F172A] transition-colors cursor-pointer">

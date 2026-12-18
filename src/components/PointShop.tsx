@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Megaphone,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   X,
 } from 'lucide-react';
@@ -266,7 +265,7 @@ export const PointShop: React.FC<PointShopProps> = ({
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#2563EB]" />
+              <Megaphone className="w-4 h-4 text-[#2563EB]" />
               <h2 className="text-sm font-bold text-[#0F172A]">
                 내 광고 대행 신청 현황 ({campaignOrders.length})
               </h2>
@@ -502,7 +501,7 @@ export const PointShop: React.FC<PointShopProps> = ({
 
               <div className="flex items-center gap-2 text-[11px] text-[#64748B]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                <span>접수 즉시 전담 치과 마케터가 상권 분석 브리핑 및 의료법 심의 체크리스트를 전달합니다.</span>
+                <span>접수 즉시 전담 치과 마케터가 상권 분석 안내 및 의료법 심의 체크리스트를 전달합니다.</span>
               </div>
 
               {formError && <p className="text-xs text-[#DC2626]">{formError}</p>}

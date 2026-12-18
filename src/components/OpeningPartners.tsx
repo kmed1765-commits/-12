@@ -83,7 +83,7 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
       targetRegion: targetRegion.trim(),
       targetPyeong,
       budgetRange,
-      note: note.trim() || '상세 도면 및 견적 브리핑 요청드립니다.',
+      note: note.trim() || '상세 도면 및 견적서 검토 요청드립니다.',
     });
     setNote('');
     setSelectedPartner(null);
