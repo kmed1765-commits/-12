@@ -1,25 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans KR", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  --font-display: "Plus Jakarta Sans", "IBM Plex Sans KR", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-brand-primary: #1D4ED8;
-  --color-brand-primary-hover: #1E40AF;
-  --color-brand-ink: #18181B;
+  --font-sans: "Pretendard Variable", "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-display: "Pretendard Variable", "Pretendard", "Inter", sans-serif;
+  --font-mono: "Pretendard Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #2563EB;
+  --color-brand-primary-hover: #1D4ED8;
+  --color-brand-ink: #0B0F17;
   --color-brand-slate: #64748B;
-  --color-brand-surface: #F8F9FA;
+  --color-brand-surface: #F5F6F8;
   --color-brand-border: #E5E7EB;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #18181B;
-    background-color: #ffffff;
+    color: #0B0F17;
+    background-color: #F5F6F8;
+    letter-spacing: -0.014em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 }
@@ -28,10 +36,103 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Luxury Clean Gothic Brand Wordmark */
+.brand-wordmark {
+  font-family: "Pretendard Variable", "Pretendard", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
+
+/* Sleek Custom Range Slider for Interactive Simulators */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  outline: none;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+input[type="range"]:hover {
+  background: #CBD5E1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0F172A;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #2563EB;
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0F172A;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
   }
 }
 
@@ -43,15 +144,15 @@
 
 @keyframes gpsPulse {
   0% {
-    transform: scale(0.95);
-    opacity: 0.65;
+    transform: scale(0.92);
+    opacity: 0.55;
   }
   70% {
-    transform: scale(1.7);
+    transform: scale(1.75);
     opacity: 0;
   }
   100% {
-    transform: scale(1.7);
+    transform: scale(1.75);
     opacity: 0;
   }
 }
@@ -61,8 +162,45 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes likePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 180ms ease-out both;
+}
+
+.animate-toast-pop {
+  animation: toastPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-dash-flow {
@@ -72,16 +210,43 @@
 .animate-gps-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: gpsPulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: gpsPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 .animate-gentle-bob {
-  animation: gentleBob 1.6s ease-in-out infinite;
+  animation: gentleBob 1.5s ease-in-out infinite;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 6000ms linear forwards;
+}
+
+.animate-like-pop {
+  animation: likePop 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Interactive Card Surface */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  transition: border-color 180ms ease, box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-interactive:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 28px -12px rgba(11, 15, 23, 0.12);
+  transform: translateY(-2px);
+}
+
+.surface-card-interactive:active {
+  transform: translateY(0);
 }
 
 .leaflet-container {
   font-family: var(--font-sans);
-  background-color: #f1f5f9;
+  background-color: #eef2f6;
   z-index: 1;
 }
 
@@ -90,6 +255,14 @@
   border: none;
 }
 
+.chisik-map-pin > div {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+.chisik-map-pin:hover > div {
+  filter: brightness(0.97);
+}
+
 .chisik-leaflet-tiles .leaflet-tile-pane {
-  filter: saturate(0.62) contrast(0.95) brightness(1.03);
+  filter: saturate(0.72) contrast(0.97) brightness(1.02);
 }

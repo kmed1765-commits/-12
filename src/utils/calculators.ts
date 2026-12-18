@@ -722,3 +722,181 @@ export function analyzeLocationDistrict(
     cashflowCurve,
   };
 }
+
+// 6. 운영 중 치과 월간 경영·체어 효율 진단기
+export interface ClinicOperationsHealthInput {
+  chairs: number;
+  monthlyRevenueManwon: number;
+  monthlyLaborCostManwon: number;
+  monthlyLabCostManwon: number;
+  monthlyMaterialCostManwon: number;
+  monthlyRentAndFixedManwon: number;
+}
+
+export interface ClinicOperationsHealthResult {
+  revenuePerChairManwon: number;
+  laborCostRatioPct: number;
+  labCostRatioPct: number;
+  materialCostRatioPct: number;
+  rentAndFixedRatioPct: number;
+  totalExpenseManwon: number;
+  estimatedOperatingProfitManwon: number;
+  operatingMarginPct: number;
+  healthStatus: '우수' | '적정' | '수익개선 필요';
+  findings: string[];
+}
+
+export function calculateClinicOperationsHealth(
+  input: ClinicOperationsHealthInput
+): ClinicOperationsHealthResult {
+  const chairs = Math.max(1, input.chairs);
+  const rev = Math.max(0, input.monthlyRevenueManwon);
+  const totalExpenseManwon =
+    Math.max(0, input.monthlyLaborCostManwon) +
+    Math.max(0, input.monthlyLabCostManwon) +
+    Math.max(0, input.monthlyMaterialCostManwon) +
+    Math.max(0, input.monthlyRentAndFixedManwon);
+
+  const estimatedOperatingProfitManwon = rev - totalExpenseManwon;
+  const revenuePerChairManwon = Math.round(rev / chairs);
+
+  const pct = (part: number) => (rev > 0 ? Number(((part / rev) * 100).toFixed(1)) : 0);
+
+  const laborCostRatioPct = pct(input.monthlyLaborCostManwon);
+  const labCostRatioPct = pct(input.monthlyLabCostManwon);
+  const materialCostRatioPct = pct(input.monthlyMaterialCostManwon);
+  const rentAndFixedRatioPct = pct(input.monthlyRentAndFixedManwon);
+  const operatingMarginPct = pct(estimatedOperatingProfitManwon);
+
+  let healthStatus: ClinicOperationsHealthResult['healthStatus'] = '적정';
+  if (operatingMarginPct >= 28 && laborCostRatioPct <= 27) {
+    healthStatus = '우수';
+  } else if (operatingMarginPct < 18 || laborCostRatioPct > 32 || revenuePerChairManwon < 1400) {
+    healthStatus = '수익개선 필요';
+  }
+
+  const findings: string[] = [];
+  if (revenuePerChairManwon < 1600) {
+    findings.push(
+      `체어당 월 매출(${revenuePerChairManwon.toLocaleString()}만원)이 표준 치과 평균(1,800~2,300만원) 대비 낮습니다. 구환 리콜 및 스케일링 전환율을 점검하세요.`
+    );
+  } else {
+    findings.push(
+      `체어당 월 매출(${revenuePerChairManwon.toLocaleString()}만원)이 안정적인 가동 구간입니다.`
+    );
+  }
+
+  if (laborCostRatioPct > 28) {
+    findings.push(
+      `인건비율(${laborCostRatioPct}%)이 권장 상한(26~28%)을 초과했습니다. 진료일별 체어 가동 스케줄과 파트·전임 배치를 재조정해 보세요.`
+    );
+  }
+  if (labCostRatioPct > 11) {
+    findings.push(
+      `기공료 비중(${labCostRatioPct}%)이 다소 높습니다. 구강스캐너 활용 및 다빈도 크라운·지르코니아 기공소 단가 재협상을 권장합니다.`
+    );
+  }
+  if (materialCostRatioPct > 12) {
+    findings.push(
+      `재료비 비중(${materialCostRatioPct}%)이 높습니다. 임플란트·소모품 월간 발주 상한제와 유효기간 재고 실사를 적용해 보세요.`
+    );
+  }
+  if (findings.length === 1) {
+    findings.push(
+      `인건비(${laborCostRatioPct}%)·기공료(${labCostRatioPct}%)·재료비(${materialCostRatioPct}%) 구조가 균형 잡혀 있으며 영업이익률 ${operatingMarginPct}%를 유지하고 있습니다.`
+    );
+  }
+
+  return {
+    revenuePerChairManwon,
+    laborCostRatioPct,
+    labCostRatioPct,
+    materialCostRatioPct,
+    rentAndFixedRatioPct,
+    totalExpenseManwon,
+    estimatedOperatingProfitManwon,
+    operatingMarginPct,
+    healthStatus,
+    findings,
+  };
+}
+
+// 7. 요양급여 보험·심사 어드바이저리 누락 수가·리스크 진단기
+export interface InsuranceAdvisoryDiagnosticInput {
+  monthlyInsuredRevenueManwon: number;
+  monthlyImplantCount: number;
+  monthlyEndoCases: number;
+  hasDedicatedBillingStaff: boolean;
+  checksPeriodontalCharting: boolean;
+  checksRadiographReadings: boolean;
+}
+
+export interface InsuranceAdvisoryDiagnosticResult {
+  estimatedRecoverableMonthlyManwon: number;
+  auditDefenseSavingsMonthlyManwon: number;
+  annualNetBenefitManwon: number;
+  riskLevel: '안정' | '주의' | '집중관리';
+  actionNotes: string[];
+}
+
+export function calculateInsuranceAdvisoryDiagnostic(
+  input: InsuranceAdvisoryDiagnosticInput
+): InsuranceAdvisoryDiagnosticResult {
+  const insuredRev = Math.max(0, input.monthlyInsuredRevenueManwon);
+  const implants = Math.max(0, input.monthlyImplantCount);
+  const endo = Math.max(0, input.monthlyEndoCases);
+
+  // 전담 청구인력 부재 및 차팅 누락 여부에 따른 월간 누락 수가 보전 추정액(만원)
+  let baseRecoveryRate = input.hasDedicatedBillingStaff ? 0.032 : 0.068;
+  if (!input.checksPeriodontalCharting) baseRecoveryRate += 0.015;
+  if (!input.checksRadiographReadings) baseRecoveryRate += 0.012;
+
+  const endoAdditive = Math.round(endo * 1.15);
+  const estimatedRecoverableMonthlyManwon = Math.round(insuredRev * baseRecoveryRate + endoAdditive);
+
+  // 삭감·현지조사 리스크 방어 환산액(만원)
+  const auditExposureBase = Math.round(insuredRev * (input.hasDedicatedBillingStaff ? 0.018 : 0.038));
+  const implantChartRisk = Math.round(implants * (input.checksRadiographReadings ? 1.8 : 4.2));
+  const auditDefenseSavingsMonthlyManwon = auditExposureBase + implantChartRisk;
+
+  const annualNetBenefitManwon =
+    (estimatedRecoverableMonthlyManwon + auditDefenseSavingsMonthlyManwon) * 12;
+
+  let missingFlags = 0;
+  if (!input.hasDedicatedBillingStaff) missingFlags += 1;
+  if (!input.checksPeriodontalCharting) missingFlags += 1;
+  if (!input.checksRadiographReadings) missingFlags += 1;
+
+  const riskLevel: InsuranceAdvisoryDiagnosticResult['riskLevel'] =
+    missingFlags >= 2 ? '집중관리' : missingFlags === 1 ? '주의' : '안정';
+
+  const actionNotes: string[] = [];
+  if (!input.checksPeriodontalCharting) {
+    actionNotes.push(
+      '치주낭 깊이(PD)·출혈·동요도 기록 보완 시 치근활택술/치주소파술 삭감 및 재내원 누락이 크게 줄어듭니다.'
+    );
+  }
+  if (!input.checksRadiographReadings) {
+    actionNotes.push(
+      '파노라마·치근단·CBCT 판독소견서 자동 템플릿 적용으로 다빈도 영상료 환수를 선제 차단할 수 있습니다.'
+    );
+  }
+  if (!input.hasDedicatedBillingStaff) {
+    actionNotes.push(
+      '전담 심사인력 없이 체어 스태프가 겸직하는 구조에서는 근관 확대·충전, 마취 가산, 급여 임플란트 단계별 누락이 빈번합니다.'
+    );
+  }
+  if (actionNotes.length === 0) {
+    actionNotes.push(
+      '기본 차팅 관리가 양호합니다. 월 1회 이상 산정특례·동시시행 가산(80%/50%)과 지표연동자율개선제 추이 점검이 효과적입니다.'
+    );
+  }
+
+  return {
+    estimatedRecoverableMonthlyManwon,
+    auditDefenseSavingsMonthlyManwon,
+    annualNetBenefitManwon,
+    riskLevel,
+    actionNotes,
+  };
+}

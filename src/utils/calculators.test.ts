@@ -6,6 +6,8 @@ import {
   calculateLaborSeveranceAndLeave,
   calculateDentalTax,
   analyzeLocationDistrict,
+  calculateClinicOperationsHealth,
+  calculateInsuranceAdvisoryDiagnostic,
 } from './calculators';
 import { LocationDistrict } from '../types';
 
@@ -163,4 +165,64 @@ test('location district analyzer computes saturation grade, 300m radius, and 36-
     radiusMeters: 300,
   });
   assert.ok(result300.competitorCount < result.competitorCount);
+});
+
+test('clinic operations health diagnostic evaluates chair revenue, cost ratios, and margin grade', () => {
+  const healthy = calculateClinicOperationsHealth({
+    chairs: 5,
+    monthlyRevenueManwon: 11000,
+    monthlyLaborCostManwon: 2600,
+    monthlyLabCostManwon: 950,
+    monthlyMaterialCostManwon: 1050,
+    monthlyRentAndFixedManwon: 1400,
+  });
+
+  assert.equal(healthy.revenuePerChairManwon, 2200);
+  assert.equal(healthy.estimatedOperatingProfitManwon, 5000);
+  assert.equal(healthy.healthStatus, '우수');
+  assert.ok(healthy.operatingMarginPct > 40);
+
+  const strained = calculateClinicOperationsHealth({
+    chairs: 5,
+    monthlyRevenueManwon: 6000,
+    monthlyLaborCostManwon: 2200,
+    monthlyLabCostManwon: 800,
+    monthlyMaterialCostManwon: 850,
+    monthlyRentAndFixedManwon: 1300,
+  });
+
+  assert.equal(strained.healthStatus, '수익개선 필요');
+  assert.ok(strained.findings.length >= 3);
+});
+
+test('insurance advisory diagnostic separates recoverable revenue and audit defense savings', () => {
+  const highRisk = calculateInsuranceAdvisoryDiagnostic({
+    monthlyInsuredRevenueManwon: 3200,
+    monthlyImplantCount: 25,
+    monthlyEndoCases: 40,
+    hasDedicatedBillingStaff: false,
+    checksPeriodontalCharting: false,
+    checksRadiographReadings: false,
+  });
+
+  assert.equal(highRisk.riskLevel, '집중관리');
+  assert.ok(highRisk.estimatedRecoverableMonthlyManwon > 300);
+  assert.ok(highRisk.auditDefenseSavingsMonthlyManwon > 150);
+  assert.equal(
+    highRisk.annualNetBenefitManwon,
+    (highRisk.estimatedRecoverableMonthlyManwon + highRisk.auditDefenseSavingsMonthlyManwon) * 12
+  );
+  assert.equal(highRisk.actionNotes.length, 3);
+
+  const stable = calculateInsuranceAdvisoryDiagnostic({
+    monthlyInsuredRevenueManwon: 3200,
+    monthlyImplantCount: 25,
+    monthlyEndoCases: 40,
+    hasDedicatedBillingStaff: true,
+    checksPeriodontalCharting: true,
+    checksRadiographReadings: true,
+  });
+
+  assert.equal(stable.riskLevel, '안정');
+  assert.ok(stable.estimatedRecoverableMonthlyManwon < highRisk.estimatedRecoverableMonthlyManwon);
 });

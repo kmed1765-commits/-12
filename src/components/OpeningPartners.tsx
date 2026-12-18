@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Star, Building2, CheckCircle2, X, ClipboardList } from 'lucide-react';
 import { DentistProfile, MainTab, OpeningPartner, PartnerCategory, PartnerInquiry } from '../types';
 import { PAGE_BANNERS } from '../data/mockData';
@@ -39,6 +39,15 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
   const [budgetRange, setBudgetRange] = useState('3억 ~ 5억');
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState('');
+
+  useEffect(() => {
+    if (!selectedPartner) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedPartner(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedPartner]);
 
   const filteredPartners = useMemo(() => {
     return partners.filter((p) => {
@@ -81,22 +90,20 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <BannerAd banner={PAGE_BANNERS.partners} onNavigateTab={onNavigateTab} />
-
+    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 space-y-6 animate-view-enter">
       {/* Header */}
-      <div className="pb-5 border-b border-neutral-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="pb-4 border-b border-neutral-200 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#18181B] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#111827] tracking-tight">
             치과 개원 파트너스
           </h1>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
+          <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
             개원의 실사용 후기 검증 · 치과 인테리어, 메디컬 입지, 장비, 세무·노무 비교 견적
           </p>
         </div>
-        <div className="text-xs text-[#64748B] tabular-nums">
-          입점 파트너 <strong className="text-[#18181B]">{partners.length}개사</strong> · 내 견적 신청{' '}
-          <strong className="text-[#1D4ED8]">{inquiries.length}건</strong>
+        <div className="text-xs text-[#6B7280] tabular-nums">
+          입점 파트너 <strong className="text-[#111827]">{partners.length}개사</strong> · 내 견적 신청{' '}
+          <strong className="text-[#2563EB]">{inquiries.length}건</strong>
         </div>
       </div>
 
@@ -108,10 +115,10 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#18181B] text-white'
-                  : 'bg-[#F8F9FA] text-[#64748B] hover:text-[#18181B]'
+                  ? 'bg-[#111827] text-white border-[#111827]'
+                  : 'bg-white text-[#6B7280] border-neutral-200 hover:border-neutral-300 hover:text-[#111827]'
               }`}
             >
               {cat}
@@ -120,14 +127,14 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <label htmlFor="partner-region" className="text-xs text-[#64748B]">
+          <label htmlFor="partner-region" className="text-xs text-[#6B7280]">
             시공·지원 권역:
           </label>
           <select
             id="partner-region"
             value={regionFilter}
             onChange={(e) => setRegionFilter(e.target.value)}
-            className="px-2.5 py-1.5 text-xs border border-neutral-200 rounded-md bg-white text-[#18181B]"
+            className="px-2.5 py-1.5 text-xs border border-neutral-200 rounded-lg bg-white text-[#111827]"
           >
             <option value="전체">전국 전체</option>
             <option value="서울">서울</option>
@@ -139,15 +146,15 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
 
       {/* Partner Grid */}
       {filteredPartners.length === 0 ? (
-        <div className="p-10 text-center border border-neutral-200 rounded-md bg-[#F8F9FA]">
-          <p className="text-sm font-semibold text-[#18181B]">선택한 분야의 입점 파트너가 없습니다.</p>
+        <div className="surface-card p-10 text-center">
+          <p className="text-sm font-semibold text-[#111827]">선택한 분야의 입점 파트너가 없습니다.</p>
           <button
             type="button"
             onClick={() => {
               setSelectedCategory('전체');
               setRegionFilter('전체');
             }}
-            className="mt-3 px-4 py-1.5 text-xs font-semibold text-white bg-[#18181B] rounded-md cursor-pointer"
+            className="mt-3 px-4 py-1.5 text-xs font-semibold text-white bg-[#111827] rounded-lg cursor-pointer"
           >
             전체 파트너 보기
           </button>
@@ -157,7 +164,7 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
           {filteredPartners.map((partner) => (
             <div
               key={partner.id}
-              className="border border-neutral-200 rounded-md bg-white overflow-hidden flex flex-col justify-between"
+              className="group surface-card surface-card-interactive overflow-hidden flex flex-col justify-between"
             >
               <div>
                 {partner.imageUrl ? (
@@ -166,27 +173,27 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                       src={partner.imageUrl}
                       alt={partner.name}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
                 ) : (
-                  <div className="px-5 py-4 bg-[#F8F9FA] border-b border-neutral-200 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#64748B]">
-                      <Building2 className="w-4 h-4 text-[#18181B]" />
+                  <div className="px-5 py-4 bg-[#F9FAFB] border-b border-neutral-200 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#6B7280]">
+                      <Building2 className="w-4 h-4 text-[#111827]" />
                       <span>{partner.category}</span>
                     </div>
-                    <span className="text-xs font-mono text-[#18181B] tabular-nums">
+                    <span className="text-xs font-semibold text-[#111827] tabular-nums">
                       누적 치과 {partner.completedClinics}곳
                     </span>
                   </div>
                 )}
 
                 <div className="p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
-                    <span className="font-semibold text-[#1D4ED8]">{partner.category}</span>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#6B7280]">
+                    <span className="font-semibold text-[#2563EB]">{partner.category}</span>
                     <div className="flex items-center gap-1.5 tabular-nums">
                       <Star className="w-3.5 h-3.5 text-[#D97706] fill-[#D97706]" />
-                      <span className="font-bold text-[#18181B]">{partner.rating.toFixed(1)}</span>
+                      <span className="font-bold text-[#111827]">{partner.rating.toFixed(1)}</span>
                       <span>({partner.reviewCount}건)</span>
                       <span aria-hidden="true">·</span>
                       <span>준공 {partner.completedClinics}곳</span>
@@ -194,29 +201,29 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                   </div>
 
                   <div>
-                    <h2 className="text-base font-bold text-[#18181B]">{partner.name}</h2>
-                    <p className="text-xs font-semibold text-[#64748B] mt-0.5">{partner.tagline}</p>
+                    <h2 className="text-base font-bold text-[#111827]">{partner.name}</h2>
+                    <p className="text-xs font-semibold text-[#6B7280] mt-0.5">{partner.tagline}</p>
                   </div>
 
                   <p className="text-sm text-[#4B5563] leading-relaxed">{partner.description}</p>
 
                   <div className="pt-2 border-t border-neutral-100 grid grid-cols-3 gap-2 text-xs">
                     <div>
-                      <span className="text-[#94A3B8] block">예상 단가</span>
-                      <span className="font-semibold text-[#18181B] tabular-nums">{partner.priceRange}</span>
+                      <span className="text-[#9CA3AF] block">예상 단가</span>
+                      <span className="font-semibold text-[#111827] tabular-nums">{partner.priceRange}</span>
                     </div>
                     <div>
-                      <span className="text-[#94A3B8] block">소요 기간</span>
-                      <span className="font-semibold text-[#18181B] tabular-nums">{partner.leadTime}</span>
+                      <span className="text-[#9CA3AF] block">소요 기간</span>
+                      <span className="font-semibold text-[#111827] tabular-nums">{partner.leadTime}</span>
                     </div>
                     <div>
-                      <span className="text-[#94A3B8] block">보증·책임</span>
-                      <span className="font-semibold text-[#18181B]">{partner.warranty}</span>
+                      <span className="text-[#9CA3AF] block">보증·책임</span>
+                      <span className="font-semibold text-[#111827]">{partner.warranty}</span>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-[#F8F9FA] rounded-md text-xs text-[#4B5563]">
-                    <span className="font-semibold text-[#18181B] block mb-0.5">
+                  <div className="p-3 bg-[#F9FAFB] rounded-xl text-xs text-[#4B5563]">
+                    <span className="font-semibold text-[#111827] block mb-0.5">
                       실사용 후기 · {partner.recentReview.authorMeta}
                     </span>
                     “{partner.recentReview.comment}”
@@ -224,14 +231,14 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                 </div>
               </div>
 
-              <div className="px-5 py-3.5 border-t border-neutral-200 bg-white flex items-center justify-between gap-3">
-                <span className="text-xs text-[#64748B] truncate">
+              <div className="px-5 py-3.5 border-t border-neutral-100 bg-white flex items-center justify-between gap-3">
+                <span className="text-xs text-[#6B7280] truncate">
                   {partner.highlights.join(' · ')}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleOpenQuote(partner)}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-md whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   견적·상담 신청
                 </button>
@@ -243,29 +250,29 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
 
       {/* Submitted Inquiries Tracker */}
       {inquiries.length > 0 && (
-        <section className="pt-6 border-t border-neutral-200 space-y-3">
+        <section className="pt-4 space-y-3">
           <div className="flex items-center gap-2">
-            <ClipboardList className="w-4 h-4 text-[#18181B]" />
-            <h2 className="text-sm font-bold text-[#18181B]">내 개원 파트너 견적 신청 내역</h2>
+            <ClipboardList className="w-4 h-4 text-[#111827]" />
+            <h2 className="text-sm font-bold text-[#111827]">내 개원 파트너 견적 신청 내역</h2>
           </div>
-          <div className="border border-neutral-200 rounded-md divide-y divide-neutral-200 bg-white">
+          <div className="surface-card divide-y divide-neutral-200 overflow-hidden">
             {inquiries.map((inq) => (
               <div
                 key={inq.id}
                 className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <span className="font-bold text-[#18181B]">{inq.partnerName}</span>
-                  <span className="mx-1.5 text-[#94A3B8]">·</span>
-                  <span className="text-[#64748B]">{inq.category}</span>
-                  <span className="mx-1.5 text-[#94A3B8]">·</span>
-                  <span className="text-[#18181B]">
+                  <span className="font-bold text-[#111827]">{inq.partnerName}</span>
+                  <span className="mx-1.5 text-[#9CA3AF]">·</span>
+                  <span className="text-[#6B7280]">{inq.category}</span>
+                  <span className="mx-1.5 text-[#9CA3AF]">·</span>
+                  <span className="text-[#111827]">
                     {inq.targetRegion} ({inq.targetPyeong}평, 예산 {inq.budgetRange})
                   </span>
-                  <p className="text-[#64748B] mt-0.5">{inq.note}</p>
+                  <p className="text-[#6B7280] mt-0.5">{inq.note}</p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0 tabular-nums">
-                  <span className="text-[#94A3B8]">{inq.createdAt}</span>
+                  <span className="text-[#9CA3AF]">{inq.createdAt}</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-[#16A34A]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {inq.status}
@@ -277,29 +284,36 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
         </section>
       )}
 
+      {/* Bottom Partner Banner */}
+      <BannerAd banner={PAGE_BANNERS.partners} onNavigateTab={onNavigateTab} />
+
       {/* Quote Request Modal */}
       {selectedPartner && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setSelectedPartner(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-[2px] p-4 animate-backdrop-fade"
           role="dialog"
           aria-modal="true"
           aria-labelledby="quote-modal-title"
         >
-          <div className="w-full max-w-md bg-white border border-neutral-200 rounded-md overflow-hidden">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-white border border-neutral-200 rounded-2xl overflow-hidden shadow-xl animate-modal-pop"
+          >
             <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
               <div>
-                <h3 id="quote-modal-title" className="text-base font-bold text-[#18181B]">
+                <h3 id="quote-modal-title" className="text-base font-bold text-[#111827]">
                   {selectedPartner.name} 견적 신청
                 </h3>
-                <p className="text-xs text-[#64748B] mt-0.5">
-                  면허인증 원장님 전용 · 안심번호 브리핑
+                <p className="text-xs text-[#6B7280] mt-0.5">
+                  치과의사 원장님 전용 · 안심번호 공식 중개
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedPartner(null)}
                 aria-label="닫기"
-                className="p-1 text-neutral-500 hover:text-neutral-900 cursor-pointer"
+                className="p-1.5 text-neutral-400 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -307,7 +321,7 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
 
             <form onSubmit={handleSubmitQuote} className="p-6 space-y-4">
               <div>
-                <label htmlFor="quote-region" className="block text-xs font-semibold text-[#18181B] mb-1">
+                <label htmlFor="quote-region" className="block text-xs font-semibold text-[#111827] mb-1">
                   개원 예정 지역
                 </label>
                 <input
@@ -315,13 +329,13 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                   type="text"
                   value={targetRegion}
                   onChange={(e) => setTargetRegion(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-md"
+                  className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="quote-pyeong" className="block text-xs font-semibold text-[#18181B] mb-1">
+                  <label htmlFor="quote-pyeong" className="block text-xs font-semibold text-[#111827] mb-1">
                     예상 전용평수 (평)
                   </label>
                   <input
@@ -331,18 +345,18 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                     max={200}
                     value={targetPyeong}
                     onChange={(e) => setTargetPyeong(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-md font-mono tabular-nums"
+                    className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg tabular-nums focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="quote-budget" className="block text-xs font-semibold text-[#18181B] mb-1">
+                  <label htmlFor="quote-budget" className="block text-xs font-semibold text-[#111827] mb-1">
                     총 개원 예산
                   </label>
                   <select
                     id="quote-budget"
                     value={budgetRange}
                     onChange={(e) => setBudgetRange(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-md bg-white"
+                    className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white"
                   >
                     <option value="2억 ~ 3억">2억 ~ 3억</option>
                     <option value="3억 ~ 5억">3억 ~ 5억</option>
@@ -353,7 +367,7 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
               </div>
 
               <div>
-                <label htmlFor="quote-note" className="block text-xs font-semibold text-[#18181B] mb-1">
+                <label htmlFor="quote-note" className="block text-xs font-semibold text-[#111827] mb-1">
                   요청 사항
                 </label>
                 <textarea
@@ -362,7 +376,7 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="예: 5체어 규모 10월 오픈 예정입니다. 상세 시공 견적서 요청합니다."
-                  className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-md"
+                  className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:border-[#2563EB]"
                 />
               </div>
 
@@ -372,13 +386,13 @@ export const OpeningPartners: React.FC<OpeningPartnersProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedPartner(null)}
-                  className="px-4 py-2 text-xs font-semibold border border-neutral-200 rounded-md cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-[#4B5563] border border-neutral-200 rounded-lg hover:bg-neutral-50 transition-colors cursor-pointer"
                 >
                   취소
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-md cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors active:scale-[0.98] cursor-pointer"
                 >
                   상담 신청 접수
                 </button>

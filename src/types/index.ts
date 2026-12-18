@@ -1,11 +1,17 @@
 export type MainTab =
   | 'community'
+  | 'recruiting'
   | 'roadmap'
   | 'location'
   | 'partners'
+  | 'operations'
+  | 'billing'
   | 'market'
   | 'calculators'
-  | 'pointshop';
+  | 'pointshop'
+  | 'mypage';
+
+export type DoctorQualification = '전문의' | '일반치과의사';
 
 export interface HeroSlide {
   id: string;
@@ -22,12 +28,15 @@ export interface RoadmapTask {
   id: string;
   title: string;
   detail: string;
+  priority: '필수' | '권장';
+  track: '자금·입지' | '설계·시공' | '장비·재료' | '인력·OJT' | '인허가·세무';
 }
 
 export interface RoadmapStage {
   id: string;
   stepNumber: number;
   dDay: string;
+  dDayOffset: number;
   shortLabel: string;
   title: string;
   duration: string;
@@ -36,6 +45,7 @@ export interface RoadmapStage {
   authorities: string[];
   criticalWarning: string;
   estimatedBudgetNote: string;
+  budgetCapExManwon: number;
   targetTab: MainTab;
   targetTabLabel: string;
   tasks: RoadmapTask[];
@@ -46,6 +56,8 @@ export type CareerTrack = '개원의' | '페이닥터' | '전공의' | '개원�
 export interface DentistProfile {
   isVerified: boolean;
   licenseNumber: string;
+  qualification: DoctorQualification;
+  specialistBoard?: string;
   careerTrack: CareerTrack;
   yearsOfExperience: number;
   specialty: string;
@@ -81,6 +93,8 @@ export interface PostPoll {
 export interface CommunityComment {
   id: string;
   authorTrack: CareerTrack;
+  authorQualification?: DoctorQualification;
+  authorSpecialistBoard?: string;
   authorYears: number;
   authorRegion: string;
   isPostAuthor?: boolean;
@@ -96,8 +110,11 @@ export interface CommunityPost {
   title: string;
   content: string;
   authorTrack: CareerTrack;
+  authorQualification?: DoctorQualification;
+  authorSpecialistBoard?: string;
   authorYears: number;
   authorRegion: string;
+  isMine?: boolean;
   createdAt: string;
   views: number;
   likes: number;
@@ -244,12 +261,16 @@ export type MarketCategory =
 
 export type ItemCondition = 'S급 (미개봉/전시)' | 'A급 (1년 미만)' | 'B급 (사용감 양호)';
 
-export interface MarketMessage {
+export interface MarketEscrowRequest {
   id: string;
-  sender: 'me' | 'seller';
-  senderLabel: string;
-  text: string;
-  time: string;
+  itemId: string;
+  itemTitle: string;
+  priceManwon: number;
+  inspectionType: '방문 실물 시연·검수 중개' | '공식 엔지니어 동행 이전설치' | '에스크로 안심 택배';
+  preferredRegion: string;
+  note: string;
+  createdAt: string;
+  status: '검수 매니저 배정중' | '판매자 일정 조율중';
 }
 
 export interface MarketItem {
@@ -264,6 +285,8 @@ export interface MarketItem {
   region: string;
   shippingType: string;
   sellerTrack: CareerTrack;
+  sellerQualification?: DoctorQualification;
+  sellerSpecialistBoard?: string;
   sellerYears: number;
   description: string;
   createdAt: string;
@@ -271,7 +294,6 @@ export interface MarketItem {
   isBookmarked?: boolean;
   isSold?: boolean;
   imageUrl?: string;
-  messages: MarketMessage[];
 }
 
 export interface PointHistoryItem {
@@ -282,25 +304,92 @@ export interface PointHistoryItem {
   createdAt: string;
 }
 
-export interface GifticonItem {
+export type AdPackageCategory =
+  | '전체'
+  | '플레이스·블로그'
+  | '퍼포먼스·DB'
+  | '브랜딩·영상'
+  | '신규개원 올인원'
+  | '치식창고 독점';
+
+export interface AdAgencyPackage {
   id: string;
-  category: '카페·식음료' | '쇼핑·생활' | '치과 광고·패스';
-  brand: string;
+  category: Exclude<AdPackageCategory, '전체'>;
+  badge: string;
   title: string;
-  description: string;
-  pointCost: number;
-  retailValue: string;
-  stockNote: string;
+  subtitle: string;
+  durationLabel: string;
+  priceManwon: number;
+  originalPriceManwon: number;
+  maxPointDiscountManwon: number;
+  deliverables: string[];
+  targetAudience: string;
+  expectedOutcome: string;
 }
 
-export interface RedeemedCoupon {
+export interface AdCampaignOrder {
   id: string;
-  itemTitle: string;
-  brand: string;
-  pointCost: number;
-  couponCode: string;
-  redeemedAt: string;
-  expiresAt: string;
+  packageId: string;
+  packageTitle: string;
+  clinicName: string;
+  region: string;
+  mainSubject: string;
+  monthlyBudgetManwon: number;
+  usedPoints: number;
+  pointDiscountManwon: number;
+  finalFeeManwon: number;
+  goalNote: string;
+  createdAt: string;
+  status: '전담 AE 배정' | '의료법 심의중' | '캠페인 세팅중';
+}
+
+export type PayDoctorPosition = '일반·통합진료' | '임플란트·외과' | '치아교정' | '소아·예방';
+export type PayStructureType = '세후 네트 고정' | '최소보장(MG)+인센티브' | '세전 고정+비율제';
+export type WorkDaysType = '주 4일' | '주 5일' | '주 3일·파트';
+
+export type PreferredDoctorQualification = '전문의' | '일반치과의사' | '전문의·일반의 무관';
+
+export interface PayDoctorJob {
+  id: string;
+  clinicAlias: string;
+  region: string;
+  stationNote: string;
+  clinicScale: string;
+  position: PayDoctorPosition;
+  preferredQualification?: PreferredDoctorQualification;
+  workDays: WorkDaysType;
+  saturdayRule: string;
+  nightClinic: boolean;
+  payStructure: PayStructureType;
+  payDisplay: string;
+  incentiveNote: string;
+  labFeeDeduction: '공제 없음 (병원 전액 부담)' | '기공료 50% 공제' | '비급여 재료·기공료 30% 공제';
+  dailyPatientLoad: string;
+  dedicatedHygienist: string;
+  counselingAutonomy: string;
+  equipmentList: string[];
+  perks: string[];
+  posterTrack: CareerTrack;
+  posterQualification?: DoctorQualification;
+  posterSpecialistBoard?: string;
+  posterYears: number;
+  description: string;
+  createdAt: string;
+  isSaved?: boolean;
+  isMine?: boolean;
+}
+
+export interface JobApplication {
+  id: string;
+  jobId: string;
+  clinicAlias: string;
+  region: string;
+  position: PayDoctorPosition;
+  availableFrom: string;
+  proceduresSummary: string;
+  desiredPayNote: string;
+  createdAt: string;
+  status: '안심 서류 전달완료' | '면접 일정 조율중';
 }
 
 export interface OpeningChecklistItem {
@@ -322,3 +411,61 @@ export interface PageBannerAd {
   imageUrl?: string;
   accentHex: string;
 }
+
+export type OpsCycleType = '매월 필수' | '분기·반기' | '연 1회 법정';
+
+export interface ClinicOpsRoutineItem {
+  id: string;
+  cycle: OpsCycleType;
+  category: '세무·노무' | '감염·방사선' | '환자·리콜' | '원가·재고';
+  title: string;
+  dueRule: string;
+  detail: string;
+  authority: string;
+}
+
+export interface ClinicOpsPlaybook {
+  id: string;
+  tabLabel: string;
+  title: string;
+  summary: string;
+  targetMetric: string;
+  checklist: string[];
+  actionTip: string;
+}
+
+export interface BillingRedFlagItem {
+  id: string;
+  category: '치주·잇몸' | '근관·보존' | '발치·외과' | '임플란트·틀니' | '영상·방사선';
+  codeHint: string;
+  title: string;
+  riskType: '누락 다빈도' | '삭감 주의';
+  lossOrRiskExample: string;
+  chartingGuideline: string;
+}
+
+export interface BillingAdvisoryPlan {
+  id: string;
+  tier: string;
+  badge: string;
+  monthlyFeeManwon: number;
+  targetScale: string;
+  summary: string;
+  includedScopes: string[];
+  slaNote: string;
+}
+
+export interface BillingAdvisoryOrder {
+  id: string;
+  planId: string;
+  planTier: string;
+  clinicName: string;
+  chairCount: number;
+  emrSoftware: string;
+  preferredStartMonth: string;
+  monthlyFeeManwon: number;
+  focusNote: string;
+  createdAt: string;
+  status: '전담 심사역 배정' | '초기 차트 진단중' | '월간 파트너링 진행중';
+}
+
